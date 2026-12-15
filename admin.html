@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P-System 管理</title>
+<style>body{font-family:system-ui;max-width:640px;margin:3rem auto;padding:0 1rem;color:#18253a;background:#f4f6fa}form{background:white;padding:1.5rem;border-radius:10px}label{display:block;margin:1rem 0 .4rem}input,select,button{font:inherit;padding:.65rem;box-sizing:border-box;max-width:100%}button{display:block;margin-top:1.5rem;background:#184e98;color:white;border:0;border-radius:5px}button:disabled{opacity:.5}#message{white-space:pre-wrap}</style>
+<style>.board-panel,article{background:white;padding:1.2rem;border-radius:10px;margin:1rem 0}.board-actions{display:flex;gap:.5rem;flex-wrap:wrap}.board-actions button{margin-top:.5rem}article p{white-space:pre-wrap;overflow-wrap:anywhere}article header{font-size:.9rem;overflow-wrap:anywhere}#board-message{white-space:pre-wrap}.danger{background:#9d2828}</style>
+<h1>P-System 管理</h1><p>接続先：Firebase Realtime Database</p>
+<p id="status" role="status">接続準備中</p>
+<form id="settings"><label for="speed">speed（現実の1秒あたりのtick数）</label><select id="speed" required></select>
+<label for="anchor">anchorRealTime（基準日時・秒まで）</label><input id="anchor" type="datetime-local" step="1" required>
+<p id="zone"></p><p>この日時に模型時計が04:00:00になります。</p>
+<button id="save" disabled>設定を保存</button></form><p id="message" role="status"></p>
+<section class="board-panel" aria-labelledby="schedule-title">
+<h2 id="schedule-title">運用ダイヤの選択</h2><p id="schedule-status" role="status">ダイヤ候補の読み込み待ち</p>
+<form id="schedule-form">
+<label for="schedule-trainsDown">下り列車（kind: trains）</label><select id="schedule-trainsDown" required disabled></select>
+<label for="schedule-trainsUp">上り列車（kind: trains）</label><select id="schedule-trainsUp" required disabled></select>
+<label for="schedule-audioDown">下り音声（kind: audio）</label><select id="schedule-audioDown" required disabled></select>
+<label for="schedule-audioUp">上り音声（kind: audio）</label><select id="schedule-audioUp" required disabled></select>
+<button id="schedule-save" disabled>運用ダイヤを保存</button>
+</form><p id="schedule-message" role="status"></p>
+<p>選択肢は schedule-manifest.json に登録された JSON の kind を確認して表示します。保存すると station.html、dispatcher.html、monitor.html が新しいデータで再読み込みされます。</p>
+</section>
+<section class="board-panel" aria-labelledby="board-title">
+<h2 id="board-title">掲示板管理</h2><p id="board-status" role="status">接続準備中</p>
+<div class="board-actions"><button type="button" id="board-stop" disabled>運用停止</button><button type="button" id="board-resume" disabled>運用再開</button><button type="button" id="board-reset" class="danger" disabled>投稿を全件リセット</button></div>
+<p>停止中も投稿の閲覧・削除ができます。リセットは投稿だけを削除します。</p>
+<p id="board-message" role="status"></p>
+</section>
+<section class="board-panel" aria-labelledby="ds-title">
+<h2 id="ds-title">遅延・運休情報のリセット</h2><p id="ds-status" role="status">接続準備中</p>
+<p>登録件数：<span id="ds-count">取得待ち</span></p>
+<p>上下両方向の登録を一括削除します。個別の追加・変更・削除は運行担当画面で行います。</p>
+<button type="button" id="ds-reset" class="danger" disabled>遅延・運休情報を全件削除</button><p id="ds-message" role="status"></p>
+</section>
+<section class="board-panel" aria-labelledby="radio-title">
+<h2 id="radio-title">防護無線</h2><p id="radio-status" role="status">接続準備中</p>
+<p id="radio-state">状態取得待ち</p>
+<div class="board-actions"><button type="button" id="radio-start" class="danger" disabled>防護無線を発動</button><button type="button" id="radio-stop" disabled>防護無線を停止</button></div>
+<p>発動すると全駅の画面に停止通知が表示されます。状態を確認してから操作してください。</p>
+<p id="radio-message" role="status"></p>
+</section>
+<h2>掲示板の投稿一覧</h2><div id="board-posts"><p>投稿の取得待ち</p></div>
+<script type="module">
+import { mountDSAdmin, connectDSFirebase } from './ds-info.js';
+import { SPEEDS, connectBoardFirebase, validateSettings, createBoard } from './board.js';
+import { connectDispatcherFirebase } from './dispatcher-firebase.js';
+import { firebaseConfig, firebaseConnectionConfig } from './firebase-config.js';
+import { DEFAULT_SCHEDULE_FILES, SCHEDULE_CATEGORIES, formatScheduleFiles, loadScheduleChoices, validateScheduleFiles } from './schedule-files.js';
+const $ = id => document.getElementById(id);
+void mountDSAdmin({ connect: () => connectDSFirebase({ firebaseConfig }) });
+for (const speed of SPEEDS) $('speed').add(new Option(String(speed), String(speed)));
+$('speed').value = '20';
+$('zone').textContent = `入力のタイムゾーン：${Intl.DateTimeFormat().resolvedOptions().timeZone}`;
+const localInput = ms => {
+  const d = new Date(ms), pad = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+};
+$('anchor').value = localInput(Math.floor(Date.now()/1000)*1000);
+let connected = false, saving = false, dirty = false;
+$('settings').addEventListener('input', () => { dirty = true; });
+const error = e => { $('message').textContent = e.message; };
+let board, boardState, boardBusy = false;
+let radioConnection, radioConnected = false, radioReady = false, radioActive = false, radioBusy = false;
+let scheduleChoices = null, scheduleRemoteFiles, scheduleValueReceived = false, scheduleSaving = false, scheduleDirty = false;
+function setScheduleForm(files) {
+  if (!scheduleChoices) return;
+  for (const category of SCHEDULE_CATEGORIES) {
+    const select = $(`schedule-${category.key}`), value = files[category.key];
+    const options = scheduleChoices[category.key].map(file => new Option(`${file}（kind: ${category.kind}）`, file));
+    if (value && !scheduleChoices[category.key].includes(value)) options.push(new Option(`${value}（候補外）`, value));
+    select.replaceChildren(...options); select.value = value ?? '';
+  }
+}
+function updateScheduleControls() {
+  for (const category of SCHEDULE_CATEGORIES) $(`schedule-${category.key}`).disabled = !scheduleChoices || scheduleSaving;
+  let selectionsValid = !!scheduleChoices;
+  if (scheduleChoices) for (const category of SCHEDULE_CATEGORIES) {
+    if (!scheduleChoices[category.key].includes($(`schedule-${category.key}`).value)) selectionsValid = false;
+  }
+  $('schedule-save').disabled = !radioConnected || !selectionsValid || scheduleSaving;
+  if (!scheduleChoices) $('schedule-status').textContent = 'ダイヤ候補を読み込み中';
+  else if (!radioConnected) $('schedule-status').textContent = 'Firebase接続待ち';
+  else if (!scheduleValueReceived) $('schedule-status').textContent = 'Firebaseの設定を取得中';
+  else if (scheduleRemoteFiles === null) $('schedule-status').textContent = 'Firebaseに設定がありません。選択して保存してください。';
+  else if (scheduleRemoteFiles) $('schedule-status').textContent = `Firebaseの運用設定：${formatScheduleFiles(scheduleRemoteFiles)}`;
+}
+function receiveScheduleFiles(value) {
+  scheduleValueReceived = true;
+  if (value === null) {
+    scheduleRemoteFiles = null;
+    if (!scheduleDirty) setScheduleForm(DEFAULT_SCHEDULE_FILES);
+  } else {
+    try {
+      scheduleRemoteFiles = validateScheduleFiles(value);
+      if (!scheduleDirty) setScheduleForm(scheduleRemoteFiles);
+    } catch (e) { $('schedule-message').textContent = e.message; }
+  }
+  updateScheduleControls();
+}
+for (const category of SCHEDULE_CATEGORIES) $(`schedule-${category.key}`).addEventListener('change', () => {
+  scheduleDirty = true; $('schedule-message').textContent = '未保存の変更があります。'; updateScheduleControls();
+});
+void loadScheduleChoices().then(choices => {
+  scheduleChoices = choices;
+  if (scheduleValueReceived) setScheduleForm(scheduleRemoteFiles ?? DEFAULT_SCHEDULE_FILES);
+  else setScheduleForm(DEFAULT_SCHEDULE_FILES);
+  updateScheduleControls();
+}).catch(e => {
+  $('schedule-status').textContent = '候補の読み込みに失敗しました'; $('schedule-message').textContent = e.message;
+});
+for (const category of SCHEDULE_CATEGORIES) $(`schedule-${category.key}`).disabled = true;
+function updateScheduleSaveState() { updateScheduleControls(); }
+function scheduleFilesFromForm() {
+  const value = Object.fromEntries(SCHEDULE_CATEGORIES.map(({ key }) => [key, $(`schedule-${key}`).value]));
+  const files = validateScheduleFiles(value);
+  for (const { key, label } of SCHEDULE_CATEGORIES) {
+    if (!scheduleChoices?.[key].includes(files[key])) throw new TypeError(`${label}の候補からファイルを選択してください。`);
+  }
+  return files;
+}
+$('schedule-form').addEventListener('submit', async event => {
+  event.preventDefault();
+  if (!radioConnection || !radioConnected || scheduleSaving) return;
+  try {
+    const files = scheduleFilesFromForm();
+    scheduleSaving = true; updateScheduleSaveState(); $('schedule-message').textContent = '保存中（サーバーの確認待ち）';
+    await radioConnection.saveScheduleFiles(files);
+    scheduleRemoteFiles = files; scheduleValueReceived = true; scheduleDirty = false; setScheduleForm(files);
+    $('schedule-message').textContent = '保存しました。各画面が新しいファイルで再読み込みされます。';
+  } catch (e) { $('schedule-message').textContent = e.message; }
+  finally { scheduleSaving = false; updateScheduleSaveState(); }
+});
+function updateRadioControls() {
+  const unavailable = !radioConnected || !radioReady || radioBusy;
+  $('radio-start').disabled = unavailable || radioActive;
+  $('radio-stop').disabled = unavailable || !radioActive;
+  $('radio-status').textContent = radioConnected ? 'Firebase接続中' : 'Firebase未接続／切断中';
+  $('radio-state').textContent = radioBusy ? '更新中（サーバーの確認待ち）' : !radioReady ? '防護無線の状態取得待ち' : radioActive ? '現在：防護無線 発動中' : '現在：防護無線 停止中';
+}
+async function setRadio(value) {
+  if (!radioConnection || !radioConnected || !radioReady || radioBusy || radioActive === value) return;
+  const action = value ? '発動' : '停止';
+  const detail = value ? '全駅へ停止を通知します。' : '全駅の防護無線通知を解除します。';
+  if (!confirm(`防護無線を${action}しますか？\n${detail}`)) return;
+  radioBusy = true; updateRadioControls(); $('radio-message').textContent = `${action}中（サーバーの確認待ち）`;
+  try { await radioConnection.setRadio(value); $('radio-message').textContent = `防護無線を${action}しました。`; }
+  catch (e) { $('radio-message').textContent = e.message; }
+  finally { radioBusy = false; updateRadioControls(); }
+}
+$('radio-start').addEventListener('click', () => void setRadio(true));
+$('radio-stop').addEventListener('click', () => void setRadio(false));
+function updateBoardControls() {
+  const unavailable = !boardState?.connected || boardBusy;
+  $('board-stop').disabled = unavailable || !boardState?.enabled;
+  $('board-resume').disabled = unavailable || !boardState?.permissionReady || boardState.enabled;
+  $('board-reset').disabled = unavailable;
+  for (const button of $('board-posts').querySelectorAll('button')) button.disabled = unavailable;
+}
+async function boardAction(action, success) {
+  if (boardBusy || !board) return;
+  boardBusy = true; updateBoardControls(); $('board-message').textContent = '更新中（サーバーの確認待ち）';
+  try { await action(); $('board-message').textContent = success; }
+  catch (e) { $('board-message').textContent = e.message; }
+  finally { boardBusy = false; updateBoardControls(); }
+}
+function renderPosts(posts) {
+  $('board-posts').replaceChildren();
+  if (!posts.length) $('board-posts').textContent = '投稿はありません。';
+  for (const post of posts) {
+    const article = document.createElement('article'), header = document.createElement('header');
+    const body = document.createElement('p'), remove = document.createElement('button');
+    header.textContent = `${post.time} ｜ tick: ${post.tick} ｜ 送信元：${post.stationKey}`;
+    body.textContent = post.text; remove.textContent = 'この投稿を削除'; remove.type = 'button';
+    remove.addEventListener('click', () => {
+      if (confirm('この投稿を削除しますか？')) boardAction(() => board.deletePost(post.id), '投稿を削除しました。');
+    });
+    article.append(header, body, remove); $('board-posts').append(article);
+  }
+  updateBoardControls();
+}
+$('board-stop').addEventListener('click', () => boardAction(() => board.setEnabled(false), '掲示板を停止しました。'));
+$('board-resume').addEventListener('click', () => boardAction(() => board.setEnabled(true), '掲示板を再開しました。'));
+$('board-reset').addEventListener('click', () => {
+  if (confirm('掲示板の全投稿を削除します。よろしいですか？')) boardAction(() => board.resetPosts(), '全投稿をリセットしました。');
+});
+try {
+  const connection = await connectBoardFirebase({ firebaseConfig });
+  connection.watchConnected(value => {
+    connected = value;
+    $('status').textContent = value ? 'Firebase接続中' : 'Firebase未接続／切断中';
+    $('save').disabled = !value || saving;
+  }, error);
+  connection.watchSettings(value => {
+    if (value === null || dirty || saving) return;
+    try {
+      const settings = validateSettings(value);
+      $('speed').value = String(settings.speed);
+      $('anchor').value = localInput(settings.anchorRealTime);
+    } catch (e) { error(e); }
+  }, error);
+  $('settings').addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!connected || saving) return;
+    saving = true; $('save').disabled = true;
+    $('message').textContent = '保存中（サーバーの確認待ち）';
+    try {
+      await connection.saveSettings({ speed: Number($('speed').value), anchorRealTime: new Date($('anchor').value).getTime() });
+      dirty = false; $('message').textContent = '保存しました。次のtick計算から適用されます。';
+    } catch (e) { error(e); }
+    finally { saving = false; $('save').disabled = !connected; }
+  });
+  board = createBoard({ connection, role: 'admin', onPosts: renderPosts,
+    onError: e => { $('board-message').textContent = e.message; },
+    onStatus: s => {
+      boardState = s;
+      $('board-status').textContent = `${s.connected ? 'Firebase接続中' : 'Firebase未接続／切断中'} · ${!s.permissionReady ? '運用状態の取得待ち' : s.enabled ? '掲示板運用中' : '掲示板停止中'}`;
+      updateBoardControls();
+    }
+  });
+  window.addEventListener('pagehide', event => {
+    if (!event.persisted) { board.dispose(); connection.close(); void radioConnection?.close(); }
+  });
+} catch (e) { $('status').textContent = '接続失敗'; error(e); }
+try {
+  radioConnection = await connectDispatcherFirebase(firebaseConnectionConfig);
+  radioConnection.watchConnected(value => { radioConnected = value; updateRadioControls(); updateScheduleControls(); }, e => {
+    radioConnected = false; updateRadioControls(); updateScheduleControls(); $('radio-message').textContent = e.message;
+  });
+  radioConnection.watchScheduleFiles(receiveScheduleFiles, e => { $('schedule-message').textContent = e.message; });
+  radioConnection.watchRadio(value => {
+    if (value !== null && typeof value !== 'boolean') {
+      radioReady = false; updateRadioControls(); $('radio-message').textContent = '防護無線の値が不正です。'; return;
+    }
+    radioReady = true; radioActive = value === true; updateRadioControls();
+  }, e => { radioReady = false; updateRadioControls(); $('radio-message').textContent = e.message; });
+} catch (e) {
+  updateRadioControls(); $('radio-status').textContent = '接続失敗'; $('radio-message').textContent = e.message;
+}
+</script></html>

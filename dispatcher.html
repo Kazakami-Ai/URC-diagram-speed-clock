@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f3f6fa">
+<title>指令 | P-System</title>
+<link rel="stylesheet" href="./dispatcher.css">
+</head>
+<body>
+<header class="masthead"><div class="brand"><span class="brand-mark" aria-hidden="true">P</span><h1>指令<span>運転会支援システム</span></h1></div><div class="masthead-actions"><a class="monitor-link" href="./monitor.html">列車モニターを開く ↗</a><div class="connection" id="connection" data-state="connecting" role="status"><i aria-hidden="true"></i><span id="connection-label">接続中</span></div></div></header>
+<div class="errorbox" id="errors" role="alert"></div>
+<p id="schedule-files" class="hint" role="status">Firebaseからダイヤ設定を取得しています</p>
+<div id="radio-banner" class="radio-banner" role="alert" hidden>防護無線 発信中 — 全列車停止</div>
+<main class="dashboard">
+  <section class="card clock-panel" aria-label="時計">
+    <div id="analog-clock" aria-label="アナログ時計"></div>
+    <div class="digital-clock"><time id="clock">--:--:--</time><p id="clock-status">時計設定の取得待ち</p></div>
+  </section>
+  <section class="card disruption-card" aria-labelledby="ds-heading">
+    <div class="section-head"><div><span class="eyebrow">運行状況</span><h2 id="ds-heading">遅延・運休情報 <span id="ds-count" class="count">0</span></h2></div><button class="primary" id="new-info" disabled>＋ 新規登録</button></div>
+    <div class="summary-strip"><span><i class="dot orange"></i>遅延 <b id="delay-count">0</b></span><span><i class="dot red"></i>運休 <b id="suspend-count">0</b></span><small id="ds-state">情報取得待ち</small></div>
+    <div id="ds-records" class="records-scroll"><p class="empty">運行情報を読み込んでいます。</p></div>
+  </section>
+  <section class="card operations-card" aria-labelledby="operations-heading">
+    <div class="section-head"><div><span class="eyebrow">操作パネル</span><h2 id="operations-heading">指令メニュー</h2></div><button class="subtle" data-open="settings-dialog">設定</button></div>
+    <div class="action-grid">
+      <button class="action danger" id="radio-open-send" disabled><span class="action-icon" aria-hidden="true">◉</span><span>防護無線 発信<small>全駅に停止を通知</small></span></button>
+      <button class="action stop" id="radio-open-stop" disabled><span class="action-icon" aria-hidden="true">■</span><span>防護無線 停止<small>発信状態を解除</small></span></button>
+      <button class="action" data-open="post-dialog"><span class="action-icon" aria-hidden="true">＋</span><span>掲示板に投稿<small>指令から全駅へ共有</small></span></button>
+      <button class="action" id="search-open" data-open="search-dialog" disabled><span class="action-icon" aria-hidden="true">⌕</span><span>列車検索<small>列車番号・時刻表</small></span></button>
+    </div>
+    <div class="board-heading"><h3>掲示板 <span id="post-count" class="count">0</span></h3><button class="text-button" data-open="board-dialog">すべて見る ↗</button></div>
+    <ol class="post-list board-preview" id="posts"><li class="empty">投稿を読み込んでいます。</li></ol>
+  </section>
+</main>
+<dialog id="radio-dialog" aria-labelledby="radio-title"><div class="dialog-head"><h2 id="radio-title">防護無線</h2><button data-close class="subtle">閉じる</button></div><p id="radio-description"></p><p id="radio-state" class="hint"></p><div class="form-actions"><button id="radio-confirm" class="primary">実行</button><button class="subtle" data-close>戻る</button></div><p id="radio-feedback" class="feedback" role="status"></p></dialog>
+<dialog id="post-dialog" aria-labelledby="post-title"><div class="dialog-head"><h2 id="post-title">掲示板に投稿</h2><button data-close class="subtle">閉じる</button></div><p class="sender">投稿者：<strong>指令</strong></p><form id="post-form"><label>投稿内容<textarea id="post-text" rows="5" placeholder="全駅へ共有する内容を入力"></textarea></label><div class="form-actions"><button id="post-submit" class="primary" disabled>投稿する</button><span id="board-state" class="hint"></span></div><p id="board-feedback" class="feedback" role="status"></p></form></dialog>
+<dialog id="board-dialog" aria-labelledby="board-title"><div class="dialog-head"><h2 id="board-title">掲示板</h2><button data-close class="subtle">閉じる</button></div><ol id="all-posts" class="post-list"></ol></dialog>
+<dialog id="search-dialog" class="wide-dialog" aria-labelledby="search-title"><div class="dialog-head"><h2 id="search-title">列車検索</h2><button data-close class="subtle">閉じる</button></div><form id="search-form" class="search-form"><label>列車番号<input id="train-query" type="search" placeholder="例：3001" required autocomplete="off"></label><button class="primary">検索</button></form><p class="hint">列車番号の部分一致で検索します。</p><p id="search-count" role="status"></p><div id="search-results" class="search-results"></div></dialog>
+<dialog id="ds-dialog" aria-labelledby="ds-title"><div class="dialog-head"><h2 id="ds-title">遅延・運休の登録</h2><button data-close class="subtle">閉じる</button></div><form id="ds-form"><div id="ds-selection"><label>方向<select id="ds-direction"><option value="down">下り</option><option value="up">上り</option></select></label><label>列車番号で絞り込み<input type="search" id="ds-query" placeholder="列車番号を入力" autocomplete="off"></label><label>対象列車<select id="ds-train" required></select></label></div><p id="ds-selected" class="sender" hidden></p><p id="ds-source" class="hint">登録元：指令</p><label>状態<select id="ds-mode"><option value="delayed">遅延</option><option value="suspended">運休</option></select></label><label>遅延時間（模型分）<input id="ds-minutes" type="number" min="0.000001" step="any" value="1" required></label><p class="hint">登録済みの情報を削除すると、通常の状態に戻ります。</p><div class="form-actions"><button id="ds-save" class="primary" disabled>登録する</button><button id="ds-remove" class="danger-outline" type="button" hidden>登録を削除</button></div><p id="ds-feedback" class="feedback" role="status"></p></form></dialog>
+<dialog id="settings-dialog" aria-labelledby="settings-title"><div class="dialog-head"><h2 id="settings-title">設定</h2><button data-close class="subtle">閉じる</button></div><label class="switch-label"><span>音を鳴らす<small>この端末の設定</small></span><input type="checkbox" id="sound-enabled" role="switch"></label><p class="hint">音声追加時に使用する設定です。現在、この画面から音は鳴りません。</p><p id="sound-feedback" class="feedback" role="status"></p></dialog>
+<noscript>この画面の利用にはJavaScriptが必要です。</noscript>
+<!-- 接続方式はstation.htmlと同じ。emulator時だけ指令用の模擬権限を使用。 -->
+
+<script type="module" src="./dispatcher.js"></script>
+</body>
+</html>

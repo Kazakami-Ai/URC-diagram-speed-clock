@@ -1,0 +1,136 @@
+{
+  "version": "ver1.0",
+  "kind": "stations",
+  "data": [
+    {
+      "id": "st_000",
+      "name": "西武新宿",
+      "stationType": "TERMINAL",
+      "tracks": [
+        "1番ホーム",
+        "2番ホーム",
+        "3番ホーム"
+      ]
+    },
+    {
+      "id": "st_001",
+      "name": "沼袋",
+      "stationType": "REGULAR",
+      "tracks": [
+        "2番ホーム",
+        "上下通過線",
+        "1番ホーム"
+      ]
+    },
+    {
+      "id": "st_002",
+      "name": "鷺ノ宮",
+      "stationType": "REGULAR",
+      "tracks": [
+        "1番ホーム",
+        "2番ホーム",
+        "3番ホーム"
+      ]
+    },
+    {
+      "id": "st_003",
+      "name": "上石神井",
+      "stationType": "REGULAR",
+      "tracks": [
+        "引上線",
+        "1番ホーム",
+        "2・3番ホーム",
+        "4番ホーム"
+      ]
+    },
+    {
+      "id": "st_004",
+      "name": "田無",
+      "stationType": "REGULAR",
+      "tracks": [
+        "4番ホーム",
+        "2・3番ホーム",
+        "1番ホーム"
+      ]
+    },
+    {
+      "id": "st_005",
+      "name": "小平",
+      "stationType": "JUNCTION",
+      "tracks": [
+        "1番ホーム",
+        "2番ホーム",
+        "3番ホーム",
+        "4番ホーム"
+      ]
+    },
+    {
+      "id": "st_006",
+      "name": "新所沢",
+      "stationType": "REGULAR",
+      "tracks": [
+        "1番ホーム",
+        "2番ホーム",
+        "3番ホーム",
+        "4番ホーム"
+      ]
+    },
+    {
+      "id": "st_007",
+      "name": "南入曾車両管区",
+      "stationType": "REGULAR",
+      "tracks": [
+        "上り通過線",
+        "下り通過線",
+        "入出区"
+      ]
+    },
+    {
+      "id": "st_008",
+      "name": "南大塚",
+      "stationType": "REGULAR",
+      "tracks": [
+        "1番ホーム",
+        "2番ホーム"
+      ]
+    },
+    {
+      "id": "st_009",
+      "name": "本川越",
+      "stationType": "TERMINAL",
+      "tracks": [
+        "1番ホーム",
+        "2番ホーム",
+        "4番ホーム"
+      ]
+    },
+    {
+      "id": "st_011",
+      "name": "玉川上水",
+      "stationType": "REGULAR",
+      "tracks": [
+        "1番ホーム",
+        "2・3番ホーム",
+        "4番ホーム"
+      ]
+    },
+    {
+      "id": "st_012",
+      "name": "武蔵砂川",
+      "stationType": "REGULAR",
+      "tracks": [
+        "2番ホーム",
+        "1番ホーム"
+      ]
+    },
+    {
+      "id": "st_013",
+      "name": "拝島",
+      "stationType": "TERMINAL",
+      "tracks": [
+        "7番ホーム",
+        "6番ホーム"
+      ]
+    }
+  ]
+}

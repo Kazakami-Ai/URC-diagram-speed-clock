@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>駅員用画面 | P-System</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#111;font-family:Arial,"BIZ UDPGothic","Yu Gothic",Meiryo,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}button:disabled{cursor:default;opacity:.45}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #169dff;outline-offset:3px}[hidden]{display:none!important}
+.app{width:100%;padding:10px 3.087% 18px}.top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(212px,1fr);gap:16px;align-items:center;border-bottom:3px solid #14a8ff;padding:0 7px 6px}.identity{min-width:0}.identity h1{font-size:clamp(25px,4.8vw,68px);font-weight:400;line-height:1.12;margin:0;overflow-wrap:anywhere}.identity p{font-size:clamp(12px,1.55vw,22px);margin:1px 0 0}.clock{font-size:clamp(40px,7.1vw,110px);line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:400}.nav{display:grid;grid-template-columns:repeat(3,max-content);gap:7px 10px;justify-content:end}.nav button{border-radius:30px;padding:6px 11px;font-size:clamp(13px,1.6vw,22px);white-space:nowrap;line-height:1.3}.search-button{background:#cce7b5}.board-button,.ds-button{background:#d5d5d5}.view-button{background:#ffdbdb}.station-button{background:#dbc9ff}.settings-button{background:#c7f0ff}
+.statusbar{display:flex;align-items:center;justify-content:flex-end;gap:8px;min-height:29px}.connection{font-size:clamp(13px,1.7vw,23px);display:flex;align-items:center;gap:4px}.lamp{width:19px;height:19px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#ff8b8b,#d00000)}.connection[data-state=connecting] .lamp{background:radial-gradient(circle at 35% 25%,#ffe9a0,#e6a100)}.connection[data-state=connected] .lamp{background:radial-gradient(circle at 35% 25%,#6aff42,#00a000)}.small{font-size:13px;color:#555}.statusbar .small{margin-right:auto}.gate{display:grid;place-items:center;min-height:310px;text-align:center;color:#555}.gate button{border-radius:30px;padding:12px 24px;font-size:19px;margin:12px}
+#schedule-files{margin-right:0;overflow-wrap:anywhere;text-align:right}
+#wiring-root{width:100%;min-width:0}#wiring-root .ps-wiring{border:0;background:transparent}#wiring-root .ps-wiring-status{display:none}#wiring-root .ps-wiring-scroll{overflow:auto;max-height:clamp(170px,33vh,420px);padding:0}#wiring-root svg{width:var(--wire-width,100%);min-width:var(--wire-min,640px);height:auto} .tools{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:3px 0 5px;min-height:32px}.zoom{display:flex;align-items:center;gap:5px}.zoom button{background:#00546a;color:#fff;border-radius:7px;font-size:22px;width:32px;height:30px;line-height:1;padding:0}.zoom output{font-size:12px;color:#555;min-width:42px;text-align:center}.radio-button{color:#fff;background:#c60015;border:2px solid #a90010;border-radius:7px;font-weight:bold;padding:5px 16px;min-height:32px}.radio-button:disabled{opacity:1;background:#8c101d;color:#fff;border-color:#78111b;cursor:default}
+#message-root .ps-message{position:relative;min-height:0;height:auto;background:transparent}#message-root .ps-message>.station{display:none}#message-root .window{position:relative;top:auto;left:auto;right:auto;height:calc(3 * var(--message-line) + 6px);grid-template-columns:86px minmax(0,1fr) 56px}#message-root{--message-line:clamp(21px,2.3vw,31px)}#message-root .labels,#message-root .lines{grid-template-rows:repeat(3,var(--message-line))}#message-root .labels,#message-root .line{font-size:clamp(15px,1.95vw,24px);line-height:var(--message-line)}#message-root .error{position:static;margin:2px 0}#message-root .error:empty{display:none}#message-root .history-button{min-height:30px}
+#signage-root{margin-top:6px}#signage-root .ps-signage{padding:0;background:transparent}#signage-root .sg-header,#signage-root .sg-status,#signage-root .sg-note,#signage-root .ps-signage>dialog{display:none}#signage-root .sg-error:empty{display:none}.app[data-view=single] #signage-root .sg-boards{grid-template-columns:minmax(0,1fr)}
+.radio-banner{background:#b90014;color:#fff;font-size:clamp(19px,3vw,32px);font-weight:bold;padding:12px;text-align:center;border:3px solid white;margin:5px 0}.radio-active{animation:radio-flash 1s steps(1,end) infinite}.radio-active .top{border-color:#8b0010}@keyframes radio-flash{0%,100%{background-color:#fff}50%{background-color:#ff7b7b}}@media(prefers-reduced-motion:reduce){.radio-active{animation:none;background:#ff9999}}
+.notice{font-size:14px;padding:8px 12px;background:#fff1ce;border-radius:5px;margin:5px 0}.notice:empty{display:none}.errorbox{color:#9e001a;background:#fff0f2;padding:9px;white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0}.errorbox:empty{display:none}.audio-notice button,.retry{padding:4px 10px;border-radius:5px;background:#d9edff}.audio-notice{display:flex;align-items:center;justify-content:space-between;gap:10px}
+dialog.app-dialog{width:min(880px,calc(100vw - 28px));max-height:90dvh;border:1px solid #bbb;border-radius:12px;box-shadow:0 12px 60px #0005;padding:20px;color:#111;background:#fff}dialog::backdrop{background:#0008}.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:2px solid #14a8ff;padding-bottom:10px;margin-bottom:15px}.dialog-head h2{margin:0;font-size:22px}.close{background:#eee;border-radius:20px;padding:7px 15px}.app-dialog label{display:block;margin:10px 0}.app-dialog input:not([type=checkbox]),.app-dialog select,.app-dialog textarea{border:1px solid #aaa;border-radius:5px;padding:9px;width:100%;max-width:100%;background:white;color:#111}.app-dialog textarea{min-height:110px;resize:vertical}.app-dialog .primary{background:#075a81;color:white;padding:9px 17px;border-radius:7px}.app-dialog .secondary{background:#e7eff4;border-radius:7px;padding:8px 13px}.form-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}.form-status{white-space:pre-wrap;overflow-wrap:anywhere;min-height:1.4em;color:#165074}.fixed-station{padding:10px;background:#f1ecff;border-radius:5px}.view-settings{display:grid;gap:8px}.view-choices{display:grid;gap:6px;margin:6px 0;padding:10px 14px;border:1px solid #c5d4de;border-radius:8px}.view-choices legend{font-weight:bold;padding:0 5px}.view-choices label{display:flex;align-items:center;gap:8px;margin:4px 0}.view-choices input[type=checkbox]{width:20px;height:20px;flex:none}.results article,.record{border:1px solid #ccd8df;border-radius:7px;padding:12px;margin:12px 0}.results h3{margin:0 0 8px;font-size:19px}.table-scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;border-bottom:1px solid #ddd;padding:8px;white-space:nowrap}th{background:#eff6fa}td p{white-space:pre-wrap}.post-list{max-height:32vh;overflow:auto;list-style:none;padding:0}.post-list li{padding:10px 0;border-top:1px solid #ddd;white-space:pre-wrap;overflow-wrap:anywhere}.post-list small{display:block;color:#555;margin-bottom:4px}.ds-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.ds-column{min-width:0}.ds-column h3{margin:0 0 8px}.ds-trains{height:210px;overflow:auto;border:1px solid #bbc9d4;border-radius:5px;padding:80px 0}.ds-trains button{display:block;width:100%;text-align:left;padding:9px;background:white;border-bottom:1px solid #ddd;font-size:14px}.ds-trains button[aria-pressed=true]{background:#d7edff;box-shadow:inset 3px 0 #075a81}.ds-column .minutes{display:flex;gap:8px;align-items:center}.ds-column .minutes input{width:100px}.record-title{font-weight:bold}.record p{margin:5px 0;overflow-wrap:anywhere}.record .secondary{padding:5px 12px}.edit-panel{border:2px solid #1680a9;border-radius:8px;padding:12px;margin:14px 0}.debug-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.debug-section{border:1px solid #c7d4dd;border-radius:8px;padding:12px;min-width:0;margin:10px 0}.debug-section h2{font-size:20px;margin:0 0 10px}.order-log{max-height:300px;overflow:auto}.channels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.channel{padding:10px;background:#eef5f8;border:1px solid #c5d7e0;border-radius:6px;font-size:13px;overflow-wrap:anywhere}.channel[data-playing=true]{background:#fff0d4;border-color:#ff7900}.channel strong{display:block;margin-bottom:5px}
+@media(min-width:1200px){#message-root .window{grid-template-columns:110px minmax(0,1fr) 66px}}
+@media(max-width:700px){.app{padding:10px 12px 18px}.top{grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:0 0 8px}.clock{grid-column:1/-1;grid-row:2;text-align:center;font-size:clamp(48px,13vw,78px)}.identity h1{font-size:clamp(23px,6vw,34px)}.identity p{font-size:12px}.nav{gap:6px 5px}.nav button{font-size:12px;padding:7px 8px;min-height:32px}.statusbar{min-height:27px}.statusbar .small{font-size:11px}.connection{font-size:13px}.lamp{width:15px;height:15px}#message-root .window{grid-template-columns:63px minmax(0,1fr) 43px}#message-root .labels{font-size:13px;padding-left:3px}#message-root .line{font-size:15px}#message-root .history-button{width:37px;font-size:11px}.zoom button{width:36px;height:34px}.radio-button{min-height:36px}.ds-columns,.debug-grid{grid-template-columns:1fr}.channels{grid-template-columns:repeat(2,minmax(0,1fr))}dialog.app-dialog{padding:14px}.dialog-head h2{font-size:20px}#wiring-root .ps-wiring-scroll{max-height:230px}}
+@media(max-width:360px){.top{grid-template-columns:1fr}.nav{grid-row:2;justify-content:stretch;grid-template-columns:repeat(3,1fr)}.clock{grid-row:3}.identity h1{font-size:29px}}
+</style>
+</head>
+<body>
+<main class="app" id="app" data-view="basic" data-focus="0">
+  <header class="top">
+    <div class="identity"><h1 id="station-name">駅を選択</h1><p id="station-tracks">担当する駅・番線を選択してください</p></div>
+    <time class="clock" id="clock" aria-label="模型時計">--:--:--</time>
+    <nav class="nav" aria-label="駅員メニュー">
+      <button class="search-button" data-open="search-dialog" data-needs-station disabled>列車検索</button>
+      <button class="board-button" data-open="board-dialog" data-needs-station disabled>掲示板</button>
+      <button class="view-button" data-open="view-dialog" data-needs-station disabled>画面切替</button>
+      <button class="station-button" data-open="station-dialog" id="station-button" disabled>駅選択</button>
+      <button class="ds-button" data-open="ds-dialog" data-needs-station disabled>DS登録</button>
+      <button class="settings-button" data-open="settings-dialog" data-needs-station disabled>設定</button>
+    </nav>
+  </header>
+  <div class="statusbar"><span class="small" id="clock-status">データを読み込んでいます</span><small class="small" id="schedule-files" role="status">Firebaseからダイヤ設定を取得しています</small><span class="connection" id="connection" data-state="disconnected" role="status"><i class="lamp" aria-hidden="true"></i><span id="connection-label">未接続</span></span></div>
+  <div class="errorbox" id="errors" role="alert"></div>
+  <div class="notice audio-notice" id="audio-notice" hidden><span id="audio-notice-text">音声を有効化してください。</span><button id="enable-audio">音声を有効化</button></div>
+  <div class="radio-banner" id="radio-banner" role="alert" hidden>防護無線 受信中</div>
+  <section class="gate" id="gate"><div><p id="loading">駅データを読み込んでいます。</p><button class="station-button" data-open="station-dialog" id="gate-select" disabled>駅・番線を選択</button></div></section>
+  <div id="station-content" hidden>
+    <section id="basic-top" aria-label="駅配線図"><div id="wiring-root"></div></section>
+    <div class="tools"><div class="zoom" id="zoom-tools"><button id="zoom-in" aria-label="配線図を拡大">+</button><button id="zoom-out" aria-label="配線図を縮小">−</button><output id="zoom-value">100%</output></div><span id="view-caption" class="small" hidden></span><button class="radio-button" id="radio-button" disabled>防護無線</button></div>
+    <section id="message-root" aria-label="掲示板と上下の案内"></section>
+    <section id="signage-root" aria-label="番線ごとの電光掲示板"></section>
+    <section id="debug-root" hidden>
+      <div class="debug-section"><h2>着発命令モニター</h2><p class="small" id="debug-clock"></p><div class="debug-grid"><div><h3>下り</h3><div class="order-log" id="log-down"></div></div><div><h3>上り</h3><div class="order-log" id="log-up"></div></div></div></div>
+      <div class="debug-section"><h2>遅延・運休登録一覧</h2><div id="debug-info"></div></div>
+      <div class="debug-section"><h2>音声チャンネル（下り4・上り4）</h2><p class="small" id="audio-state"></p><div class="channels" id="channels"></div></div>
+    </section>
+  </div>
+</main>
+<dialog class="app-dialog" id="station-dialog" aria-labelledby="station-dialog-title"><div class="dialog-head"><h2 id="station-dialog-title">駅・番線を選択</h2><button class="close" data-close>閉じる</button></div><form id="station-form"><label>担当駅<select id="station-select" required></select></label><label>担当番線<select id="tracks-select" required></select></label><p class="small">音声放送は、選択した1〜2番線の列車のみ流れます。</p><div class="form-actions"><button class="primary" id="station-apply">この駅・番線で開始</button></div><p class="form-status" id="station-feedback" role="status"></p></form></dialog>
+<dialog class="app-dialog" id="search-dialog" aria-labelledby="search-title"><div class="dialog-head"><h2 id="search-title">列車検索</h2><button class="close" data-close>閉じる</button></div><form id="search-form"><label>列車番号<input id="train-query" type="search" placeholder="例：3001" autocomplete="off" required></label><button class="primary">検索</button></form><p class="small">列車番号の部分一致で検索します。上下・別区間の列車はそれぞれ表示します。</p><p id="search-count" role="status"></p><div class="results" id="search-results"></div></dialog>
+<dialog class="app-dialog" id="board-dialog" aria-labelledby="board-title"><div class="dialog-head"><h2 id="board-title">掲示板</h2><button class="close" data-close>閉じる</button></div><p class="fixed-station" data-station-label></p><form id="board-form"><label>投稿内容<textarea id="post-text" placeholder="共有する内容を入力"></textarea></label><div class="form-actions"><button class="primary" id="post-submit" disabled>投稿する</button><span id="board-state" class="small"></span></div></form><p id="board-feedback" class="form-status" role="status"></p><h3>投稿一覧</h3><ol class="post-list" id="posts"></ol></dialog>
+<dialog class="app-dialog" id="view-dialog" aria-labelledby="view-title"><div class="dialog-head"><h2 id="view-title">画面切替</h2><button class="close" data-close>閉じる</button></div><p class="small">表示したい項目をチェックすると、すぐに反映されます。</p><div class="view-settings" id="view-choices"><fieldset class="view-choices"><legend>共通表示</legend><label><input type="checkbox" id="view-wiring" checked>配線図</label><label><input type="checkbox" id="view-message" checked>メッセージウィンドウ</label></fieldset><fieldset class="view-choices" id="view-tracks"><legend>電光掲示板の番線</legend><div id="view-track-choices"></div></fieldset><fieldset class="view-choices"><legend>その他</legend><label><input type="checkbox" id="view-debug">デバッグ情報</label></fieldset></div></dialog>
+<dialog class="app-dialog" id="ds-dialog" aria-labelledby="ds-title"><div class="dialog-head"><h2 id="ds-title">遅延・運休登録</h2><button class="close" data-close>閉じる</button></div><p class="fixed-station" data-station-label></p><p class="small">遅延は模型時計の分数で入力します。列車を選択すると、その方向の次発追従を停止します。</p><div class="ds-columns" id="ds-columns"></div><p class="form-status" id="ds-feedback" role="status"></p><section class="edit-panel" id="ds-edit" hidden><h3>登録情報の変更・削除</h3><p id="edit-label"></p><form id="edit-form"><label>状態<select id="edit-mode"><option value="delayed">遅延</option><option value="suspended">運休</option></select></label><label>遅延時間（模型分）<input id="edit-minutes" type="number" min="0.000001" step="any" value="1" required></label><div class="form-actions"><button class="primary" id="edit-save">変更を保存</button><button type="button" class="secondary" id="edit-remove">登録を削除</button><button type="button" class="secondary" id="edit-cancel">編集を閉じる</button></div></form></section><h3>登録済みの遅延・運休</h3><div id="ds-records"></div></dialog>
+<dialog class="app-dialog" id="settings-dialog" aria-labelledby="settings-title"><div class="dialog-head"><h2 id="settings-title">設定</h2><button class="close" data-close>閉じる</button></div><label><input type="checkbox" id="announcements" checked> 接近・発車の音声放送を流す</label><p class="small">防護無線は、この設定にかかわらず受信音を流します。</p><fieldset class="view-choices"><legend>電光掲示板（サイネージ）</legend><label for="signage-font-size">表示文字サイズ <output id="signage-font-size-value">100%</output></label><input id="signage-font-size" type="range" min="75" max="150" step="5" value="100" aria-label="電光掲示板の文字サイズ"><label><input type="checkbox" id="signage-overflow">はみ出しを許可（隣の列に重なっても全文表示）</label></fieldset><p id="settings-audio" class="small"></p></dialog>
+<noscript>この画面の利用にはJavaScriptが必要です。</noscript>
+
+
+<script type="module" id="station-app">
+import { firebaseConnectionConfig } from './firebase-config.js';
+import { formatScheduleFiles, loadScheduleJson, sameScheduleFiles, validateScheduleFiles } from './schedule-files.js';
+import { createTickClock } from './tick.js';
+import { createOrderCatalog, createOrderEngine } from './order.js';
+import { createWiringCatalog, createWiringDisplay } from './wiring.js';
+import { createMessageCatalog, createMessageSystem, mountMessageView } from './message.js';
+import { createSignageData, parseSignageSettings, getStationChoices, mountSignage } from './signage.js';
+import { createAudioCatalog, createAudioPlayer } from './audio.js';
+import { createBoard } from './board.js';
+import { createDSInfo, selectTrains, formatDeparture } from './ds-info.js';
+
+// All components share one Firebase App and one subscription per path.
+export async function connectStationFirebase(config) {
+  if (!['emulator', 'firebase'].includes(config?.mode) || !config.firebaseConfig?.databaseURL) throw new Error('Firebase接続設定が不正です。');
+  const [appSDK, sdk] = await Promise.all([
+    import('https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js'),
+    import('https://www.gstatic.com/firebasejs/12.4.0/firebase-database.js')
+  ]);
+  const app = appSDK.initializeApp(config.firebaseConfig, `station-${Date.now()}-${Math.random().toString(36).slice(2)}`);
+  const watchers = new Map();
+  try {
+    const db = sdk.getDatabase(app);
+    if (config.mode === 'emulator') sdk.connectDatabaseEmulator(db, config.emulator?.host || location.hostname, config.emulator?.port ?? 9000);
+    const ref = path => sdk.ref(db, path);
+    const watch = (path, next, fail = console.error) => {
+      let entry = watchers.get(path);
+      const listener = { next, fail };
+      if (!entry) {
+        entry = { listeners: new Set(), hasValue: false }; watchers.set(path, entry);
+        entry.listeners.add(listener);
+        entry.stop = sdk.onValue(ref(path), snapshot => {
+          entry.value = snapshot.val(); entry.hasValue = true;
+          for (const target of [...entry.listeners]) { try { target.next(entry.value); } catch (error) { target.fail(error); } }
+        }, error => { for (const target of [...entry.listeners]) target.fail(error); });
+      } else {
+        entry.listeners.add(listener);
+        if (entry.hasValue) { try { next(entry.value); } catch (error) { fail(error); } }
+      }
+      return () => { entry.listeners.delete(listener); if (!entry.listeners.size) { entry.stop?.(); watchers.delete(path); } };
+    };
+    return Object.freeze({
+      watchConnected: (next, fail) => watch('.info/connected', value => next(value === true), fail),
+      watchSettings: (next, fail) => watch('tick/settings', next, fail),
+      watchOffset: (next, fail) => watch('.info/serverTimeOffset', next, fail),
+      watchEnabled: (next, fail) => watch('board/enabled', next, fail),
+      watchPosts: (next, fail) => watch('board/posts', next, fail),
+      watchInfo: (next, fail) => watch('ds-info', next, fail),
+      watchRadio: (next, fail) => watch('radio', next, fail),
+      watchScheduleFiles: (next, fail) => watch('schedule/files', next, fail),
+      readPostContext: async () => {
+        const [enabled, settings] = await Promise.all([sdk.get(ref('board/enabled')), sdk.get(ref('tick/settings'))]);
+        return { enabled: enabled.val(), settings: settings.val() };
+      },
+      appendPost: async value => { const target = sdk.push(ref('board/posts')); await sdk.set(target, value); return target.key; },
+      transact: (direction, trainId, update) => sdk.runTransaction(ref(`ds-info/${direction}/${trainId}`), update, { applyLocally: false }),
+      // No radio=false or administrative write API is exposed by this page.
+      sendRadio: () => sdk.set(ref('radio'), true),
+      close: async () => { for (const entry of watchers.values()) entry.stop?.(); watchers.clear(); await appSDK.deleteApp(app); }
+    });
+  } catch (error) { await appSDK.deleteApp(app); throw error; }
+}
+
+export function matchesPlatform(command, choice) {
+  return !!choice && command.stationId === choice.stationId && choice.tracks.includes(command.trackNum);
+}
+export function searchTrains(trains, query) {
+  const number = String(query).trim().normalize('NFKC').toUpperCase();
+  if (!number) return [];
+  return ['down', 'up'].flatMap(direction => Object.entries(trains[direction]).filter(([, train]) =>
+    String(train.trainNumber ?? '').normalize('NFKC').toUpperCase().includes(number)
+  ).map(([trainId, train]) => ({ direction, trainId, train })));
+}
+
+// A single looping AudioBufferSourceNode avoids gaps between repeated MP3 plays.
+export function createRadioSound(context, onError = console.error) {
+  let buffer = null, source = null, active = false, disposed = false;
+  const sync = () => {
+    if (disposed) return;
+    if (!active && source) { source.stop(); source.disconnect(); source = null; }
+    if (active && !source && buffer && context.state === 'running') {
+      source = context.createBufferSource(); source.buffer = buffer; source.loop = true;
+      source.connect(context.destination); source.start();
+    }
+  };
+  context.addEventListener('statechange', sync);
+  return {
+    async prepare() {
+      try {
+        const response = await fetch('./sounds/radio.mp3', { signal: AbortSignal.timeout(15000) });
+        if (!response.ok) throw new Error(`radio.mp3: HTTP ${response.status}`);
+        const decoded = await context.decodeAudioData(await response.arrayBuffer());
+        if (!disposed) { buffer = decoded; sync(); }
+      } catch (error) { if (!disposed) onError(error); }
+    },
+    setActive(value) { active = value === true; sync(); },
+    dispose() { if (disposed) return; active = false; sync(); disposed = true; buffer = null; context.removeEventListener('statechange', sync); }
+  };
+}
+
+const STATION_NOTIFICATION_FILES = Object.freeze(['keijiban.mp3', 'tien.mp3', 'unkyu.mp3', 'system.mp3']);
+
+// Station notifications share four playback voices and this page's unlocked AudioContext.
+export function createStationNotificationSound(context, onError = console.error) {
+  const files = new Set(STATION_NOTIFICATION_FILES);
+  const buffers = new Map();
+  const queue = [];
+  const channels = Array.from({ length: 4 }, () => ({ source: null }));
+  let cursor = 0, disposed = false, preparation;
+
+  function report(error) {
+    try { onError(error); } catch (callbackError) { console.error(callbackError); }
+  }
+  function pump() {
+    if (disposed || context.state !== 'running') return;
+    while (queue.length) {
+      let channel;
+      for (let step = 0; step < channels.length; step++) {
+        const index = (cursor + step) % channels.length;
+        if (!channels[index].source) {
+          channel = channels[index];
+          cursor = (index + 1) % channels.length;
+          break;
+        }
+      }
+      if (!channel) return;
+      const file = queue.shift();
+      const buffer = buffers.get(file);
+      if (!buffer) continue;
+      const source = context.createBufferSource();
+      channel.source = source;
+      source.buffer = buffer;
+      source.connect(context.destination);
+      source.onended = () => {
+        source.disconnect();
+        if (channel.source === source) channel.source = null;
+        pump();
+      };
+      try { source.start(); }
+      catch (error) {
+        source.onended = null;
+        source.disconnect();
+        channel.source = null;
+        report(error);
+      }
+    }
+  }
+  const stateChange = () => pump();
+  context.addEventListener('statechange', stateChange);
+
+  return Object.freeze({
+    async prepare() {
+      if (!preparation) preparation = Promise.all(STATION_NOTIFICATION_FILES.map(async file => {
+        try {
+          const url = new URL(encodeURIComponent(file), new URL('./sounds/', document.baseURI));
+          const response = await fetch(url, { signal: AbortSignal.timeout(15000) });
+          if (!response.ok) throw new Error(file + ': HTTP ' + response.status);
+          const buffer = await context.decodeAudioData(await response.arrayBuffer());
+          if (!disposed) buffers.set(file, buffer);
+        } catch (error) { if (!disposed) report(error); }
+      })).then(pump);
+      return preparation;
+    },
+    play(file) {
+      if (!files.has(file)) throw new TypeError('駅通知音のファイル名が不正です。');
+      if (disposed) return false;
+      queue.push(file);
+      pump();
+      return true;
+    },
+    dispose() {
+      if (disposed) return;
+      disposed = true;
+      context.removeEventListener('statechange', stateChange);
+      queue.length = 0;
+      for (const channel of channels) {
+        const source = channel.source;
+        channel.source = null;
+        if (source) {
+          source.onended = null;
+          try { source.stop(); } catch {}
+          source.disconnect();
+        }
+      }
+      buffers.clear();
+    }
+  });
+}
+
+async function loadData(scheduleFiles) {
+  const names = ['stations', 'station_graph', 'wiring', 'color'];
+  const [stations, stationGraph, wiring, colors, trainsDown, trainsUp, audioDown, audioUp] = await Promise.all([
+    ...names.map(async name => {
+      const r = await fetch(`./${name}.json`, { signal: AbortSignal.timeout(20000) });
+      if (!r.ok) throw new Error(`${name}.json: HTTP ${r.status}`); return r.json();
+    }),
+    loadScheduleJson(scheduleFiles.trainsDown, 'trains'), loadScheduleJson(scheduleFiles.trainsUp, 'trains'),
+    loadScheduleJson(scheduleFiles.audioDown, 'audio'), loadScheduleJson(scheduleFiles.audioUp, 'audio')
+  ]);
+  const r = await fetch('./setting.txt', { signal: AbortSignal.timeout(20000), cache: 'no-store' });
+  if (!r.ok && r.status !== 404) throw new Error(`setting.txt: HTTP ${r.status}`);
+  const settings = parseSignageSettings(r.ok ? await r.text() : '');
+  return { stations, trainsDown, trainsUp, audioDown, audioUp, stationGraph, wiring, colors, settings };
+}
+
+export async function mountStationPage() {
+  const $ = id => document.getElementById(id);
+  const el = (tag, text = '', className = '') => { const node = document.createElement(tag); node.textContent = text; node.className = className; return node; };
+  const directionName = direction => direction === 'up' ? '上り' : '下り';
+  const signageDisplayStorageKey = 'p-system.station-signage-display.v1';
+  let signageDisplayOptions = { fontScale: 1, allowOverflow: false };
+  try {
+    const saved = JSON.parse(localStorage.getItem(signageDisplayStorageKey) ?? 'null');
+    if (Number.isInteger(saved?.fontPercent) && saved.fontPercent >= 75 && saved.fontPercent <= 150)
+      signageDisplayOptions.fontScale = saved.fontPercent / 100;
+    if (typeof saved?.allowOverflow === 'boolean') signageDisplayOptions.allowOverflow = saved.allowOverflow;
+  } catch {}
+  let disposed = false, choice = null, state = null, connected = false, attempted = false, connection = null;
+  let wiring = null, signage = null, messageView = null, messageSystem = null, order = null, clock = null;
+  let board = null, ds = null, boardStatus = {}, dsStatus = {}, records = [], posts = [], editing = null;
+  let audio = null, audioContext = null, radioSound = null, notificationSound = null, broadcast = true, radio = false, radioReady = false, radioPressed = false, radioPending = false;
+  let viewMode = 'basic', focusTrack = 0, zoom = 1, lastAudioKey = '', data, signageData, choices = [];
+  const unsubs = [], logs = [], errors = new Map(), dsPanels = {};
+  let connectionTimeout;
+  let resolveScheduleFiles, rejectScheduleFiles, scheduleReady = false, activeScheduleFiles = null, scheduleReloadPending = false;
+  const scheduleFilesReady = new Promise((resolve, reject) => { resolveScheduleFiles = resolve; rejectScheduleFiles = reject; });
+  const report = (error, key = '操作') => {
+    if (disposed) return;
+    errors.set(key, `${key}: ${error.message ?? error}`); $('errors').textContent = [...errors.values()].join('\n');
+    console.error(error);
+  };
+  const clearError = key => { errors.delete(key); $('errors').textContent = [...errors.values()].join('\n'); };
+  function connectionState(value) {
+    $('connection').dataset.state = value;
+    $('connection-label').textContent = { disconnected:'未接続', connecting:'接続中', connected:'接続済' }[value];
+  }
+  function controls() {
+    document.querySelectorAll('[data-needs-station]').forEach(button => { button.disabled = !choice; });
+    $('station-apply').disabled = !!dsStatus.busy || !!boardStatus.posting;
+    $('post-submit').disabled = !choice || !boardStatus.canPost;
+    $('board-state').textContent = boardStatus.posting ? '送信中…' : boardStatus.remainingMs > 0 ? '投稿後3秒間お待ちください' : boardStatus.canPost ? '投稿できます' : !connected ? '未接続' : boardStatus.enabled === false ? '掲示板は運用停止中' : '時計・投稿設定の取得待ち';
+    $('radio-button').disabled = !choice || !connected || !radioReady || radio || radioPressed || radioPending;
+    $('radio-button').title = radioPressed ? '指令が解除するまで再発信できません。' : radio ? '防護無線を受信中です。' : !radioReady ? '防護無線の状態を取得しています。' : '全端末へ防護無線を発信';
+    const writable = !!choice && dsStatus.connected && dsStatus.ready && !dsStatus.busy;
+    for (const panel of Object.values(dsPanels)) panel.submit.disabled = !writable || !panel.selected;
+    $('edit-save').disabled = $('edit-remove').disabled = !writable || !editing;
+    document.querySelectorAll('[data-edit-record]').forEach(button => { button.disabled = !writable; });
+    if (!choice) $('clock-status').textContent = '駅・番線を選択してください';
+    else $('clock-status').textContent = state ? `${state.speed}倍速${connected ? '' : '・切断中は取得済み設定で継続'}` : '時計設定の取得待ち';
+  }
+  function syncRadio() {
+    const active = radio && !!choice;
+    document.body.classList.toggle('radio-active', active); $('radio-banner').hidden = !active;
+    radioSound?.setActive(active); controls();
+  }
+  function audioStatus() {
+    if (disposed || !audio || !choice) return;
+    const status = audio.getState();
+    const waiting = !status.ready ? '音声を準備しています' : status.contextState !== 'running' ? '音声の有効化が必要です' : broadcast ? '放送あり' : '放送なし';
+    $('settings-audio').textContent = `${waiting} / 音源 ${status.loadedFiles}件 / 読込失敗 ${status.failedFiles.length}件`;
+    $('audio-notice').hidden = status.contextState === 'running';
+    $('audio-notice-text').textContent = '音声が停止しています。操作して放送・防護無線音を有効化してください。';
+    const key = JSON.stringify(status);
+    if (key === lastAudioKey) return; lastAudioKey = key;
+    $('audio-state').textContent = `${waiting} / 下り待機 ${status.waiting.down}件・上り待機 ${status.waiting.up}件`;
+    $('channels').replaceChildren(...status.channels.map(channel => {
+      const box = el('div', '', 'channel'); box.dataset.playing = String(!!channel.trainId);
+      box.append(el('strong', `${directionName(channel.direction)} CH${channel.index + 1}`));
+      box.append(el('span', channel.trainId ? `${channel.trainId} ${channel.type === 'approach' ? '接近' : '発車'} / ${channel.file ?? '準備中'} / 後続 ${channel.queued}` : '待機中')); return box;
+    }));
+  }
+  function unlockAudio() {
+    // Must run directly in a user gesture, before any await.
+    if (!audio) return;
+    void audio.enable().then(() => { syncRadio(); audioStatus(); }).catch(error => report(error, '音声の有効化'));
+  }
+  function drawPosts() {
+    $('posts').replaceChildren(...posts.slice().reverse().map(post => {
+      const li = el('li'); li.append(el('small', `${post.time} ＜${post.stationKey}＞`), el('span', post.text)); return li;
+    }));
+    if (!posts.length) $('posts').append(el('li', '投稿はありません。'));
+  }
+  function recordName(record) {
+    const train = data?.[record.direction === 'down' ? 'trainsDown' : 'trainsUp'].data[record.trainId];
+    return `${directionName(record.direction)} ${train?.trainNumber ?? record.trainId}列車 ${train?.destination ?? ''}`;
+  }
+  function drawRecords(target, editable) {
+    const nodes = records.map(record => {
+      const card = el('article', '', 'record'); card.append(el('div', recordName(record), 'record-title'));
+      card.append(el('p', `${record.suspended ? '運休' : `遅延 ${Number((record.delayTicks / 60).toFixed(6))}模型分（${record.delayTicks}tick）`} / 登録駅 ${record.stationKey}`));
+      if (editable && record.editable && record.known) {
+        const button = el('button', '変更・削除', 'secondary'); button.type = 'button'; button.dataset.editRecord = '';
+        button.addEventListener('click', () => {
+          editing = { ...record }; $('edit-label').textContent = recordName(editing);
+          $('edit-mode').value = editing.suspended ? 'suspended' : 'delayed'; $('edit-minutes').value = editing.suspended ? '1' : String(editing.delayTicks / 60);
+          $('edit-minutes').disabled = !!editing.suspended; $('ds-edit').hidden = false; controls(); $('ds-edit').scrollIntoView({ block:'nearest' });
+        }); card.append(button);
+      } else if (editable) card.append(el('p', '閲覧のみ', 'small'));
+      return card;
+    });
+    target.replaceChildren(...nodes);
+    if (!nodes.length) target.append(el('p', dsStatus.ready ? '登録はありません。' : '情報取得待ち'));
+  }
+  function drawDebug() {
+    if (viewMode !== 'debug') return;
+    $('debug-clock').textContent = state ? `tick ${state.currentTick} / 運行日 ${state.dayIndex} / ${state.speed}倍速 / 選択駅の受信命令を表示（最大200件）` : 'tick取得待ち';
+    for (const direction of ['down','up']) {
+      const entries = logs.filter(event => event.stationId === choice?.stationId && event.direction === direction).slice(-200).reverse();
+      const table = el('table'), head = el('tr');
+      ['命令','列車・番線','予定tick','受信tick'].forEach(text => head.append(el('th', text))); table.append(head);
+      for (const event of entries) {
+        const row = el('tr'); [event.type === 'approach' ? '接近' : '発車', `${event.trainNumber} / ${event.trackNum ?? '未定'}`, String(event.scheduledTick), `${event.emittedTick} (日${event.serviceDayIndex})`].forEach(text => row.append(el('td', text))); table.append(row);
+      }
+      $(`log-${direction}`).replaceChildren(table);
+    }
+    drawRecords($('debug-info'), false); audioStatus();
+  }
+  function switchView() {
+    if (!choice) return;
+    const visibleTracks = [...$('view-track-choices').querySelectorAll('input:checked')].map(input => input.value);
+    const showWiring = $('view-wiring').checked, showMessage = $('view-message').checked, showDebug = $('view-debug').checked;
+    focusTrack = Math.max(0, choice.tracks.indexOf(visibleTracks[0]));
+    viewMode = showDebug ? 'debug' : visibleTracks.length === 1 ? 'single' : 'basic';
+    $('app').dataset.view = visibleTracks.length === 1 ? 'single' : 'basic';
+    $('app').dataset.focus = String(focusTrack);
+    $('basic-top').hidden = !showWiring; $('message-root').hidden = !showMessage;
+    $('zoom-tools').hidden = !showWiring;
+    $('signage-root').hidden = visibleTracks.length === 0;
+    $('signage-root').querySelectorAll('.sg-panel').forEach(panel => {
+      const track = panel.querySelector('.sg-track')?.textContent ?? '';
+      panel.hidden = !visibleTracks.includes(track);
+    });
+    wiring?.setTracks(visibleTracks);
+    $('debug-root').hidden = !showDebug;
+    const defaults = showWiring && showMessage && visibleTracks.length === choice.tracks.length && !showDebug;
+    $('view-caption').hidden = defaults;
+    $('view-caption').textContent = [showWiring ? '配線図' : '', showMessage ? '案内' : '', ...visibleTracks.map(track => `${track}番線`), showDebug ? 'デバッグ' : ''].filter(Boolean).join('・') || '表示項目なし';
+    $('station-tracks').textContent = `${visibleTracks.length ? `${visibleTracks.join('・')}番線` : '電光掲示板なし'}${showDebug ? '・デバッグ' : '・ホーム画面'}`;
+    // Shared components keep receiving tick, order, and DS updates in every view.
+    requestAnimationFrame(() => window.dispatchEvent(new Event('resize'))); drawDebug();
+  }
+  function viewChoices() {
+    $('view-track-choices').replaceChildren(...choice.tracks.map(track => {
+      const label = el('label'), input = el('input');
+      input.type = 'checkbox'; input.value = track; input.checked = true;
+      input.addEventListener('change', switchView);
+      label.append(input, document.createTextNode(`${track}番線`)); return label;
+    }));
+  }
+  function setZoom(value) {
+    const viewport = $('wiring-root').querySelector('.ps-wiring-scroll');
+    const center = viewport?.scrollWidth ? (viewport.scrollLeft + viewport.clientWidth / 2) / viewport.scrollWidth : .5;
+    zoom = Math.max(.5, Math.min(3, Math.round(value * 10) / 10));
+    $('wiring-root').style.setProperty('--wire-width', `${zoom * 100}%`); $('wiring-root').style.setProperty('--wire-min', `${640 * zoom}px`);
+    $('zoom-value').value = `${Math.round(zoom * 100)}%`; $('zoom-in').disabled = zoom >= 3; $('zoom-out').disabled = zoom <= .5;
+    if (viewport) viewport.scrollLeft = center * viewport.scrollWidth - viewport.clientWidth / 2;
+  }
+  function centerWiring() {
+    const viewport = $('wiring-root').querySelector('.ps-wiring-scroll');
+    if (viewport?.clientWidth) viewport.scrollLeft = (viewport.scrollWidth - viewport.clientWidth) / 2;
+  }
+  function updateDSPanels(rebuild = false) {
+    if (!choice || !signageData) return;
+    for (const direction of ['up','down']) {
+      const panel = dsPanels[direction];
+      const selection = selectTrains(signageData.dsCatalog, direction, state?.currentTick ?? null, choice.stationId);
+      if (rebuild) {
+        panel.rows = selection.rows; panel.selected = null; panel.following = true;
+        panel.scroll.replaceChildren(...selection.rows.map(row => {
+          const button = el('button', `${row.departureTick == null ? '時刻なし' : formatDeparture(row.departureTick)}　${row.trainNumber} ${row.trainType} ${row.destination}`);
+          button.type = 'button'; button.dataset.trainId = row.trainId; button.setAttribute('aria-pressed', 'false');
+          button.addEventListener('click', () => { panel.following = false; selectDS(panel, row.trainId, false); controls(); }); return button;
+        }));
+      }
+      if (panel.following && selection.nextIndex >= 0) selectDS(panel, selection.rows[selection.nextIndex].trainId, $('ds-dialog').open);
+    }
+    controls();
+  }
+  function selectDS(panel, trainId, center) {
+    panel.selected = trainId;
+    for (const button of panel.scroll.children) {
+      const active = button.dataset.trainId === trainId; button.setAttribute('aria-pressed', String(active));
+      if (active && center) panel.scroll.scrollTop = button.offsetTop - panel.scroll.offsetTop - (panel.scroll.clientHeight - button.offsetHeight) / 2;
+    }
+    panel.description.textContent = `選択中：${panel.rows.find(row => row.trainId === trainId)?.trainNumber ?? trainId}列車 / ${panel.following ? '次発に追従中' : '手動選択'}`;
+  }
+  function buildDSPanels() {
+    for (const direction of ['up','down']) {
+      const column = el('section', '', 'ds-column'), title = el('h3', directionName(direction)), center = el('button', '次発を中央へ', 'secondary');
+      center.type = 'button'; const scroll = el('div', '', 'ds-trains'); scroll.setAttribute('aria-label', `${directionName(direction)} 列車選択`);
+      const description = el('p', '列車を選択してください', 'small'), form = el('form');
+      const label = el('label', '状態'), mode = el('select'); mode.setAttribute('aria-label', `${directionName(direction)} 状態`);
+      for (const [value,text] of [['delayed','遅延'],['suspended','運休']]) { const option = el('option', text); option.value = value; mode.append(option); } label.append(mode);
+      const minuteLabel = el('label', '遅延（模型分）', 'minutes'), minutes = el('input'); minutes.type = 'number'; minutes.min = '.000001'; minutes.step = 'any'; minutes.value = '1'; minutes.required = true; minuteLabel.append(minutes);
+      const submit = el('button', '登録', 'primary'); submit.disabled = true; form.append(label, minuteLabel, submit);
+      const panel = { scroll, description, mode, minutes, submit, rows:[], selected:null, following:true }; dsPanels[direction] = panel;
+      center.addEventListener('click', () => { panel.following = true; updateDSPanels(); });
+      mode.addEventListener('change', () => { minutes.disabled = mode.value === 'suspended'; panel.following = false; });
+      minutes.addEventListener('input', () => { panel.following = false; });
+      form.addEventListener('submit', async event => {
+        event.preventDefault(); if (!choice || !ds || !panel.selected) return;
+        const id = panel.selected; panel.following = false; $('ds-feedback').textContent = '登録中…';
+        try { await ds.register(direction, id, mode.value, Number(minutes.value)); $('ds-feedback').textContent = '登録しました。'; }
+        catch (error) { $('ds-feedback').textContent = error.message; }
+      });
+      column.append(title, center, scroll, description, form); $('ds-columns').append(column);
+    }
+  }
+  function applyChoice(key) {
+    if (dsStatus.busy || boardStatus.posting) throw new Error('送信完了後に駅を変更してください。');
+    const next = choices.find(candidate => candidate.key === key); if (!next) throw new Error('駅・番線を選択してください。');
+    ds?.setStationKey(next.stationId);
+    const changed = choice?.key !== next.key; choice = next;
+    if (changed) { audio?.stopAll(); editing = null; $('ds-edit').hidden = true; $('post-text').value = ''; $('board-feedback').textContent = $('ds-feedback').textContent = ''; }
+    $('gate').hidden = true; $('station-content').hidden = false;
+    $('station-name').textContent = choice.stationName;
+    document.querySelectorAll('[data-station-label]').forEach(label => { label.textContent = `担当駅：${choice.stationName}（${choice.stationId}）`; });
+    if (!wiring) wiring = createWiringDisplay({ container:$('wiring-root'), catalog:createWiringCatalog(data.wiring), stationId:choice.stationId });
+    else wiring.setStation(choice.stationId);
+    if (state) wiring.onTick(state);
+    signage.setSelection(key); signage.setTick(state); signage.setInfo(records);
+    messageView.setStationKey(choice.stationId); messageSystem?.setStationKey(choice.stationId);
+    if (state) $('clock').textContent = state.modelTime;
+    setZoom(1); viewChoices(); switchView(); updateDSPanels(true); drawRecords($('ds-records'), true); syncRadio(); audioStatus(); controls();
+    requestAnimationFrame(centerWiring);
+  }
+  function fillTracks() {
+    const stationId = $('station-select').value;
+    $('tracks-select').replaceChildren(...choices.filter(c => c.stationId === stationId).map(c => { const option = el('option', c.tracks.join('・')); option.value = c.key; return option; }));
+  }
+  function syncSignageDisplayControls() {
+    const percent = Math.round(signageDisplayOptions.fontScale * 100);
+    $('signage-font-size').value = String(percent);
+    $('signage-font-size-value').textContent = percent + '%';
+    $('signage-overflow').checked = signageDisplayOptions.allowOverflow;
+  }
+  function applySignageDisplaySettings() {
+    const fontPercent = Number($('signage-font-size').value);
+    signageDisplayOptions = { fontScale: fontPercent / 100, allowOverflow: $('signage-overflow').checked };
+    $('signage-font-size-value').textContent = fontPercent + '%';
+    signage?.setDisplayOptions(signageDisplayOptions);
+    try {
+      localStorage.setItem(signageDisplayStorageKey, JSON.stringify({
+        fontPercent, allowOverflow: signageDisplayOptions.allowOverflow
+      }));
+    } catch {}
+  }
+  function openDialog(id) {
+    if (id !== 'station-dialog' && !choice) return;
+    if (id === 'station-dialog' && choice) { $('station-select').value = choice.stationId; fillTracks(); $('tracks-select').value = choice.key; }
+    $(id).showModal();
+    if (id === 'ds-dialog') { updateDSPanels(); for (const panel of Object.values(dsPanels)) if (panel.selected) selectDS(panel, panel.selected, true); }
+    if (id === 'settings-dialog') { syncSignageDisplayControls(); audioStatus(); }
+  }
+  document.querySelectorAll('[data-open]').forEach(button => button.addEventListener('click', () => openDialog(button.dataset.open)));
+  document.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', () => button.closest('dialog').close()));
+  ['view-wiring', 'view-message', 'view-debug'].forEach(id => $(id).addEventListener('change', switchView));
+  $('station-select').addEventListener('change', fillTracks);
+  $('station-form').addEventListener('submit', event => {
+    event.preventDefault(); unlockAudio();
+    try { applyChoice($('tracks-select').value); $('station-feedback').textContent = ''; $('station-dialog').close(); }
+    catch (error) { $('station-feedback').textContent = error.message; }
+  });
+  $('zoom-in').addEventListener('click', () => setZoom(zoom + .1)); $('zoom-out').addEventListener('click', () => setZoom(zoom - .1));
+  $('enable-audio').addEventListener('click', unlockAudio);
+  $('announcements').addEventListener('change', event => { broadcast = event.target.checked; if (!broadcast) audio?.stopAll(); else unlockAudio(); audioStatus(); });
+  $('signage-font-size').addEventListener('input', applySignageDisplaySettings);
+  $('signage-overflow').addEventListener('change', applySignageDisplaySettings);
+  $('board-form').addEventListener('submit', async event => {
+    event.preventDefault(); if (!choice || !board) return;
+    $('board-feedback').textContent = '送信中…';
+    try { await board.post($('post-text').value, choice.stationId); $('post-text').value = ''; $('board-feedback').textContent = '投稿しました。'; }
+    catch (error) { $('board-feedback').textContent = error.message; }
+  });
+  $('radio-button').addEventListener('click', async () => {
+    if (!choice || !connection || !connected || !radioReady || radioPressed || radio) return;
+    unlockAudio(); radioPressed = true; radioPending = true; controls();
+    try { await connection.sendRadio(); clearError('防護無線発信'); }
+    catch (error) { radioPressed = false; report(error, '防護無線発信'); }
+    finally { radioPending = false; controls(); }
+  });
+  $('search-form').addEventListener('submit', event => {
+    event.preventDefault(); if (!choice) return;
+    const results = searchTrains({ down:data.trainsDown.data, up:data.trainsUp.data }, $('train-query').value);
+    $('search-count').textContent = `${results.length}件の列車が見つかりました。`;
+    $('search-results').replaceChildren(...results.map(({ direction, trainId, train }) => {
+      const article = el('article'); article.append(el('h3', `${directionName(direction)} ${train.trainNumber}列車 ${train.trainType ?? ''} ${train.destination ?? ''}行`));
+      const trainName = [train.trainName, train.trainNo ? `${train.trainNo}号` : ''].filter(Boolean).join(' ');
+      article.append(el('p', `${trainName ? trainName + ' / ' : ''}${train.carCount ?? '―'}両 / 運用 ${train.operationNumber || '―'} / 内部ID ${trainId}`, 'small'));
+      article.append(el('p', `前列車 ${train.prevTrainId || '―'} / 次列車 ${train.nextTrainId || '―'}`, 'small'));
+      const wrap = el('div', '', 'table-scroll'), table = el('table'), head = el('tr');
+      ['駅','番線','到着','発車','備考'].forEach(text => head.append(el('th', text))); table.append(head);
+      train.timetable.forEach(stop => {
+        const row = el('tr'); const name = data.stations.data.find(station => station.id === stop.stationId)?.name ?? stop.stationId;
+        [name, stop.trackNum ?? '―', stop.arrTick == null ? '―' : formatDeparture(stop.arrTick), stop.depTick == null ? '―' : formatDeparture(stop.depTick), [stop.isPass ? '通過' : '', stop.isfirst ? '始発' : '', stop.isPassingWait ? '待避' : ''].filter(Boolean).join('・')].forEach(value => row.append(el('td', value))); table.append(row);
+      }); wrap.append(table); article.append(wrap); return article;
+    }));
+  });
+  $('edit-mode').addEventListener('change', () => { $('edit-minutes').disabled = $('edit-mode').value === 'suspended'; });
+  $('edit-cancel').addEventListener('click', () => { editing = null; $('ds-edit').hidden = true; controls(); });
+  const editAction = async remove => {
+    if (!editing || !ds) return;
+    $('ds-feedback').textContent = '保存中…';
+    try {
+      if (remove) await ds.remove(editing); else await ds.update(editing, $('edit-mode').value, Number($('edit-minutes').value));
+      editing = null; $('ds-edit').hidden = true; $('ds-feedback').textContent = remove ? '登録を削除しました。' : '変更を保存しました。';
+    } catch (error) { $('ds-feedback').textContent = error.message; }
+  };
+  $('edit-form').addEventListener('submit', event => { event.preventDefault(); void editAction(false); });
+  $('edit-remove').addEventListener('click', () => void editAction(true));
+
+  async function attachConnection() {
+    connectionState('connecting'); attempted = false;
+    connectionTimeout = setTimeout(() => { attempted = true; if (!connected) connectionState('disconnected'); }, 10000);
+    try {
+      
+      const value = await connectStationFirebase(firebaseConnectionConfig);
+      if (disposed) { await value.close(); return; }
+      connection = value;
+      unsubs.push(connection.watchScheduleFiles(value => {
+        if (value === null) { $('schedule-files').textContent = 'ダイヤ設定未登録（admin.htmlで選択してください）'; return; }
+        try {
+          const files = validateScheduleFiles(value);
+          $('schedule-files').textContent = formatScheduleFiles(files);
+          if (!activeScheduleFiles) {
+            activeScheduleFiles = files;
+            if (!scheduleReady) { scheduleReady = true; resolveScheduleFiles(files); }
+          } else if (!sameScheduleFiles(activeScheduleFiles, files) && !scheduleReloadPending) {
+            scheduleReloadPending = true;
+            window.setTimeout(() => location.reload(), 250);
+          }
+          clearError('ダイヤ設定');
+        } catch (error) {
+          report(error, 'ダイヤ設定');
+        }
+      }, error => {
+        report(error, 'ダイヤ設定');
+        if (!scheduleReady) { scheduleReady = true; rejectScheduleFiles(error); }
+      }));
+      unsubs.push(connection.watchConnected(value => {
+        connected = value;
+        if (value) { attempted = true; clearTimeout(connectionTimeout); }
+        connectionState(value ? 'connected' : attempted ? 'disconnected' : 'connecting'); controls();
+      }, error => { connected = false; connectionState('disconnected'); controls(); report(error, '接続'); }));
+      unsubs.push(connection.watchRadio(value => {
+        if (value !== null && typeof value !== 'boolean') { radioReady = false; controls(); report(new Error('/radioはtrueまたはfalseで指定してください。'), '防護無線'); return; }
+        radioReady = true;
+        // An absent initial value means idle; after activation only explicit false clears it.
+        if (typeof value === 'boolean') { radio = value; if (value === false) radioPressed = false; }
+        clearError('防護無線'); syncRadio();
+      }, error => { radioReady = false; controls(); report(error, '防護無線'); }));
+      // Clock starts at page load, even before the operator selects a station.
+      clock = createTickClock({ connection,
+        onTick(value) {
+          state = value;
+          if (choice) { $('clock').textContent = value.modelTime; wiring?.onTick(value); signage?.setTick(value); updateDSPanels(); }
+          if (dsStatus.ready) order?.onTick(value);
+          controls(); drawDebug();
+        },
+        onReset(event) { wiring?.onReset(event); signage?.reset(); order?.onReset(event); if (event.reason !== 'day-changed') logs.length = 0; },
+        onStatus(status) { if (status.configured) clearError('時計'); }, onError:error => report(error, '時計') });
+      // Data may still be loading. Connect the dependent services afterwards.
+      await readyData;
+      if (disposed) return;
+      board = createBoard({ connection, onStatus(status) { boardStatus = status; if (status.configured && status.synchronized && status.permissionReady) clearError('掲示板'); controls(); }, onPosts(value) { posts = value; drawPosts(); }, onError:error => report(error, '掲示板') });
+      ds = createDSInfo({ connection, catalog:signageData.dsCatalog, role:'station', stationKey:choice?.stationId ?? '',
+        onInfo(value) {
+          order.setInfo(value); signage.setInfo(value); records = value;
+          drawRecords($('ds-records'), true); drawDebug(); controls();
+        }, onStatus(status) {
+          const changed = dsStatus.ready !== status.ready; dsStatus = status;
+          if (status.ready) clearError('遅延・運休');
+          if (changed) { drawRecords($('ds-records'), true); drawDebug(); }
+          controls();
+        }, onError:error => report(error, '遅延・運休') });
+      const guidanceOrder = Object.freeze({ subscribe:listener => order.subscribe(command => { if (matchesPlatform(command, choice)) listener(command); }) });
+      messageSystem = createMessageSystem({ connection, catalog:createMessageCatalog(data), order:guidanceOrder, stationKey:choice?.stationId ?? '',
+        onMessage:entry => {
+          if (!choice) return;
+          messageView.enqueue(entry);
+          const sound = entry.kind === 'post' ? 'keijiban.mp3'
+            : entry.kind === 'info' ? (entry.text.includes('運休') ? 'unkyu.mp3' : 'tien.mp3')
+            : entry.kind === 'business' ? 'system.mp3' : null;
+          if (sound) notificationSound?.play(sound);
+        }, onStationChange:messageView.setStationKey,
+        onError:error => report(error, 'メッセージ') });
+    } catch (error) {
+      clearTimeout(connectionTimeout); connected = false; connectionState('disconnected');
+      if (!scheduleReady) { scheduleReady = true; rejectScheduleFiles(error); }
+      report(error, '初期接続'); controls();
+    }
+  }
+  window.addEventListener('pagehide', () => { void dispose(); }, { once:true });
+  window.addEventListener('pageshow', event => { if (event.persisted) location.reload(); });
+  window.addEventListener('resize', centerWiring);
+  const readyData = (async () => {
+    const scheduleFiles = await scheduleFilesReady;
+    data = await loadData(scheduleFiles); if (disposed) return;
+    signageData = createSignageData(data); choices = getStationChoices(signageData);
+    // Validate all required catalogs before enabling station selection.
+    createWiringCatalog(data.wiring);
+    order = createOrderEngine({ catalog:createOrderCatalog(data), onError:error => report(error, '着発命令') });
+    signage = mountSignage({ root:$('signage-root'), data:signageData, settings:data.settings });
+    signage.setDisplayOptions(signageDisplayOptions);
+    messageView = mountMessageView({ root:$('message-root'), catalog:createMessageCatalog(data) });
+    unsubs.push(order.subscribe(command => {
+      if (!choice) return;
+      if (matchesPlatform(command, choice)) wiring?.onOrder(command);
+      logs.push(command); if (logs.length > 2400) logs.shift();
+      if (broadcast && matchesPlatform(command, choice) && audio) {
+        const status = audio.getState();
+        if (status.ready && status.enabled && status.contextState === 'running') audio.handleOrder(command);
+      }
+      drawDebug();
+    }));
+    try {
+      audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      audio = createAudioPlayer({ catalog:createAudioCatalog(data), context:audioContext,
+        onEvent:() => audioStatus(), onError:error => report(error, '放送音声') });
+      radioSound = createRadioSound(audioContext, error => report(error, '防護無線音声'));
+      notificationSound = createStationNotificationSound(audioContext, error => report(error, '通知音声'));
+      void audio.prepare().then(audioStatus).catch(error => report(error, '放送音声'));
+      void radioSound.prepare();
+      void notificationSound.prepare();
+    } catch (error) { report(error, '音声'); }
+    buildDSPanels();
+    $('station-select').replaceChildren(...data.stations.data.filter(station => choices.some(c => c.stationId === station.id)).map(station => {
+      const option = el('option', `${station.name}（${station.id}）`); option.value = station.id; return option;
+    }));
+    fillTracks(); $('station-button').disabled = $('gate-select').disabled = false;
+    $('loading').textContent = '担当する駅・番線を選ぶと、すべての機能を利用できます。'; controls();
+  })();
+  const connecting = attachConnection();
+  try { await readyData; } catch (error) { report(error, 'データ読込'); $('loading').textContent = '読込に失敗しました。ファイルを確認して再読込してください。'; }
+  void connecting;
+  async function dispose() {
+    if (disposed) return; disposed = true; clearTimeout(connectionTimeout);
+    window.removeEventListener('resize', centerWiring);
+    clock?.dispose(); messageSystem?.dispose(); board?.dispose(); ds?.dispose();
+    unsubs.splice(0).forEach(stop => stop()); wiring?.dispose(); signage?.dispose(); messageView?.dispose(); order?.dispose();
+    radioSound?.dispose(); notificationSound?.dispose(); await audio?.dispose(); await audioContext?.close(); await connection?.close();
+    document.body.classList.remove('radio-active');
+  }
+  return { dispose };
+}
+
+if (typeof document !== 'undefined') void mountStationPage().catch(error => {
+  document.getElementById('errors').textContent = error.message;
+  document.getElementById('connection-label').textContent = '未接続';
+});
+</script>
+</body>
+</html>

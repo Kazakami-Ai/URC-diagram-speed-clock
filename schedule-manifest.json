@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "categories": {
+    "trainsDown": ["trains_down1.json", "trains_down2.json"],
+    "trainsUp": ["trains_up1.json", "trains_up2.json"],
+    "audioDown": ["audio_down1.json", "audio_down2.json"],
+    "audioUp": ["audio_up1.json", "audio_up2.json"]
+  }
+}

@@ -1,0 +1,4580 @@
+{
+  "version": "ver1.0",
+  "kind": "wiring",
+  "data": {
+    "sourceOudia": "Seibu.oud2",
+    "coordinateUnit": "grid",
+    "stations": [
+      {
+        "id": "st_000",
+        "name": "西武新宿",
+        "stationType": "REGULAR",
+        "D": 3,
+        "stationTracks": [
+          {
+            "id": "st001_001",
+            "type": "station_track",
+            "platformIndex": 1,
+            "name": "1番ホーム",
+            "trackNum": "1番ホーム",
+            "from": "n001_001a",
+            "to": "n001_001b",
+            "length": 18,
+            "controlPoints": []
+          },
+          {
+            "id": "st001_002",
+            "type": "station_track",
+            "platformIndex": 2,
+            "name": "2番ホーム",
+            "trackNum": "2番ホーム",
+            "from": "n001_002a",
+            "to": "n001_002b",
+            "length": 18,
+            "controlPoints": []
+          },
+          {
+            "id": "st001_003",
+            "type": "station_track",
+            "platformIndex": 3,
+            "name": "3番ホーム",
+            "trackNum": "3番ホーム",
+            "from": "n001_003a",
+            "to": "n001_003b",
+            "length": 18,
+            "controlPoints": []
+          }
+        ],
+        "nodes": [
+          {
+            "id": "n001_001a",
+            "x": 0,
+            "y": 0,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n001_001b",
+            "x": 18,
+            "y": 0,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n001_002a",
+            "x": 0,
+            "y": 3,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n001_002b",
+            "x": 18,
+            "y": 3,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n001_003a",
+            "x": 0,
+            "y": 6,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n001_003b",
+            "x": 18,
+            "y": 6,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "ex_001_001_57",
+            "x": -12,
+            "y": 3,
+            "type": "external"
+          },
+          {
+            "id": "ex_001_002_58",
+            "x": -12,
+            "y": 6,
+            "type": "external"
+          },
+          {
+            "id": "nx_1_114",
+            "x": -4,
+            "y": 3,
+            "type": "junction"
+          },
+          {
+            "id": "nx_1_115",
+            "x": -4,
+            "y": 6,
+            "type": "junction"
+          },
+          {
+            "id": "nx_1_142",
+            "x": -8,
+            "y": 6,
+            "type": "junction"
+          },
+          {
+            "id": "nx_1_143",
+            "x": -8,
+            "y": 3,
+            "type": "junction"
+          }
+        ],
+        "tracks": [
+          {
+            "id": "t_1_4",
+            "type": "track",
+            "from": "nx_1_115",
+            "to": "n001_003a",
+            "controlPoints": [
+              {
+                "x": -2.666666666666667,
+                "y": 6.0
+              },
+              {
+                "x": -1.3333333333333333,
+                "y": 6.0
+              }
+            ]
+          },
+          {
+            "id": "t_1_26",
+            "type": "track",
+            "from": "nx_1_114",
+            "to": "n001_002a",
+            "controlPoints": [
+              {
+                "x": -2.666666666666667,
+                "y": 3.0
+              },
+              {
+                "x": -1.3333333333333333,
+                "y": 3.0
+              }
+            ]
+          },
+          {
+            "id": "t_1_27",
+            "type": "track",
+            "from": "nx_1_114",
+            "to": "n001_001a",
+            "controlPoints": [
+              {
+                "x": -2.333333333333333,
+                "y": 3.0
+              },
+              {
+                "x": -1.6666666666666667,
+                "y": 0.0
+              }
+            ]
+          },
+          {
+            "id": "t_1_28",
+            "type": "track",
+            "from": "n001_002a",
+            "to": "nx_1_115",
+            "controlPoints": [
+              {
+                "x": -1.6666666666666667,
+                "y": 3.0
+              },
+              {
+                "x": -2.333333333333333,
+                "y": 6.0
+              }
+            ]
+          },
+          {
+            "id": "t_1_92",
+            "type": "track",
+            "from": "ex_001_001_57",
+            "to": "nx_1_143",
+            "controlPoints": []
+          },
+          {
+            "id": "t_1_93",
+            "type": "track",
+            "from": "nx_1_143",
+            "to": "nx_1_115",
+            "controlPoints": [
+              {
+                "x": -6.333333333333333,
+                "y": 3.0
+              },
+              {
+                "x": -5.666666666666667,
+                "y": 6.0
+              }
+            ]
+          },
+          {
+            "id": "t_1_94",
+            "type": "track",
+            "from": "nx_1_142",
+            "to": "ex_001_002_58",
+            "controlPoints": []
+          },
+          {
+            "id": "t_1_95",
+            "type": "track",
+            "from": "nx_1_142",
+            "to": "nx_1_114",
+            "controlPoints": [
+              {
+                "x": -6.333333333333333,
+                "y": 6.0
+              },
+              {
+                "x": -5.666666666666667,
+                "y": 3.0
+              }
+            ]
+          },
+          {
+            "id": "t_1_96",
+            "type": "track",
+            "from": "nx_1_143",
+            "to": "nx_1_114",
+            "controlPoints": [
+              {
+                "x": -6.666666666666667,
+                "y": 3.0
+              },
+              {
+                "x": -5.333333333333333,
+                "y": 3.0
+              }
+            ]
+          },
+          {
+            "id": "t_1_97",
+            "type": "track",
+            "from": "nx_1_142",
+            "to": "nx_1_115",
+            "controlPoints": [
+              {
+                "x": -6.666666666666667,
+                "y": 6.0
+              },
+              {
+                "x": -5.333333333333333,
+                "y": 6.0
+              }
+            ]
+          }
+        ],
+        "externalCount": 2,
+        "flip": false,
+        "homes": [
+          {
+            "id": "home_1",
+            "position": 0,
+            "enabled": true,
+            "length": 18
+          },
+          {
+            "id": "home_3",
+            "position": 2,
+            "enabled": true,
+            "length": 18
+          }
+        ],
+        "homeOptions": [
+          {
+            "id": "home_1",
+            "position": 0,
+            "enabled": true,
+            "length": 18
+          },
+          {
+            "id": "home_2",
+            "position": 1,
+            "enabled": false,
+            "length": 18
+          },
+          {
+            "id": "home_3",
+            "position": 2,
+            "enabled": true,
+            "length": 18
+          },
+          {
+            "id": "home_4",
+            "position": 3,
+            "enabled": false,
+            "length": 18
+          }
+        ],
+        "stationTrackCount": 3
+      },
+      {
+        "id": "st_001",
+        "name": "沼袋",
+        "stationType": "REGULAR",
+        "D": 3,
+        "stationTracks": [
+          {
+            "id": "st002_001",
+            "type": "station_track",
+            "platformIndex": 1,
+            "name": "2番ホーム",
+            "trackNum": "2番ホーム",
+            "from": "n002_001a",
+            "to": "n002_001b",
+            "length": 18,
+            "controlPoints": []
+          },
+          {
+            "id": "st002_002",
+            "type": "station_track",
+            "platformIndex": 2,
+            "name": "上下通過線",
+            "trackNum": "上下通過線",
+            "from": "n002_002a",
+            "to": "n002_002b",
+            "length": 18,
+            "controlPoints": []
+          },
+          {
+            "id": "st002_003",
+            "type": "station_track",
+            "platformIndex": 3,
+            "name": "1番ホーム",
+            "trackNum": "1番ホーム",
+            "from": "n002_003a",
+            "to": "n002_003b",
+            "length": 18,
+            "controlPoints": []
+          }
+        ],
+        "nodes": [
+          {
+            "id": "n002_001a",
+            "x": 0,
+            "y": 6,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n002_001b",
+            "x": 18,
+            "y": 6,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n002_002a",
+            "x": 0,
+            "y": 3,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n002_002b",
+            "x": 18,
+            "y": 3,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n002_003a",
+            "x": 0,
+            "y": 0,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n002_003b",
+            "x": 18,
+            "y": 0,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "ex_002_001_61",
+            "x": 26,
+            "y": 3,
+            "type": "external"
+          },
+          {
+            "id": "ex_002_002_62",
+            "x": 26,
+            "y": 6,
+            "type": "external"
+          },
+          {
+            "id": "ex_002_003_63",
+            "x": -8,
+            "y": 3,
+            "type": "external"
+          },
+          {
+            "id": "ex_002_004_64",
+            "x": -8,
+            "y": 6,
+            "type": "external"
+          },
+          {
+            "id": "nx_2_122",
+            "x": -4,
+            "y": 6,
+            "type": "junction"
+          },
+          {
+            "id": "nx_2_123",
+            "x": -4,
+            "y": 3,
+            "type": "junction"
+          },
+          {
+            "id": "nx_2_124",
+            "x": 22,
+            "y": 6,
+            "type": "junction"
+          },
+          {
+            "id": "nx_2_126",
+            "x": 22,
+            "y": 3,
+            "type": "junction"
+          }
+        ],
+        "tracks": [
+          {
+            "id": "t_2_32",
+            "type": "track",
+            "from": "ex_002_001_61",
+            "to": "nx_2_126",
+            "controlPoints": []
+          },
+          {
+            "id": "t_2_33",
+            "type": "track",
+            "from": "ex_002_002_62",
+            "to": "nx_2_124",
+            "controlPoints": []
+          },
+          {
+            "id": "t_2_34",
+            "type": "track",
+            "from": "nx_2_124",
+            "to": "n002_001b",
+            "controlPoints": [
+              {
+                "x": 20.666666666666668,
+                "y": 6.0
+              },
+              {
+                "x": 19.333333333333332,
+                "y": 6.0
+              }
+            ]
+          },
+          {
+            "id": "t_2_35",
+            "type": "track",
+            "from": "nx_2_126",
+            "to": "n002_002b",
+            "controlPoints": [
+              {
+                "x": 20.666666666666668,
+                "y": 3.0
+              },
+              {
+                "x": 19.333333333333332,
+                "y": 3.0
+              }
+            ]
+          },
+          {
+            "id": "t_2_36",
+            "type": "track",
+            "from": "nx_2_126",
+            "to": "n002_003b",
+            "controlPoints": [
+              {
+                "x": 20.333333333333332,
+                "y": 3.0
+              },
+              {
+                "x": 19.666666666666668,
+                "y": 0.0
+              }
+            ]
+          },
+          {
+            "id": "t_2_37",
+            "type": "track",
+            "from": "n002_002b",
+            "to": "nx_2_124",
+            "controlPoints": [
+              {
+                "x": 19.666666666666668,
+                "y": 3.0
+              },
+              {
+                "x": 20.333333333333332,
+                "y": 6.0
+              }
+            ]
+          },
+          {
+            "id": "t_2_38",
+            "type": "track",
+            "from": "nx_2_122",
+            "to": "ex_002_004_64",
+            "controlPoints": []
+          },
+          {
+            "id": "t_2_39",
+            "type": "track",
+            "from": "ex_002_003_63",
+            "to": "nx_2_123",
+            "controlPoints": []
+          },
+          {
+            "id": "t_2_40",
+            "type": "track",
+            "from": "nx_2_123",
+            "to": "n002_002a",
+            "controlPoints": [
+              {
+                "x": -2.666666666666667,
+                "y": 3.0
+              },
+              {
+                "x": -1.3333333333333333,
+                "y": 3.0
+              }
+            ]
+          },
+          {
+            "id": "t_2_41",
+            "type": "track",
+            "from": "n002_001a",
+            "to": "nx_2_122",
+            "controlPoints": [
+              {
+                "x": -1.3333333333333333,
+                "y": 6.0
+              },
+              {
+                "x": -2.666666666666667,
+                "y": 6.0
+              }
+            ]
+          },
+          {
+            "id": "t_2_42",
+            "type": "track",
+            "from": "nx_2_122",
+            "to": "n002_002a",
+            "controlPoints": [
+              {
+                "x": -2.333333333333333,
+                "y": 6.0
+              },
+              {
+                "x": -1.6666666666666667,
+                "y": 3.0
+              }
+            ]
+          },
+          {
+            "id": "t_2_43",
+            "type": "track",
+            "from": "nx_2_123",
+            "to": "n002_003a",
+            "controlPoints": [
+              {
+                "x": -2.333333333333333,
+                "y": 3.0
+              },
+              {
+                "x": -1.6666666666666667,
+                "y": 0.0
+              }
+            ]
+          }
+        ],
+        "externalCount": 4,
+        "flip": true,
+        "homes": [
+          {
+            "id": "home_1",
+            "position": 0,
+            "enabled": true,
+            "length": 18
+          },
+          {
+            "id": "home_4",
+            "position": 3,
+            "enabled": true,
+            "length": 18
+          }
+        ],
+        "homeOptions": [
+          {
+            "id": "home_1",
+            "position": 0,
+            "enabled": true,
+            "length": 18
+          },
+          {
+            "id": "home_2",
+            "position": 1,
+            "enabled": false,
+            "length": 18
+          },
+          {
+            "id": "home_3",
+            "position": 2,
+            "enabled": false,
+            "length": 18
+          },
+          {
+            "id": "home_4",
+            "position": 3,
+            "enabled": true,
+            "length": 18
+          }
+        ],
+        "stationTrackCount": 3
+      },
+      {
+        "id": "st_002",
+        "name": "鷺ノ宮",
+        "stationType": "REGULAR",
+        "D": 3,
+        "stationTracks": [
+          {
+            "id": "st003_001",
+            "type": "station_track",
+            "platformIndex": 1,
+            "name": "1番ホーム",
+            "trackNum": "1番ホーム",
+            "from": "n003_001a",
+            "to": "n003_001b",
+            "length": 18,
+            "controlPoints": []
+          },
+          {
+            "id": "st003_002",
+            "type": "station_track",
+            "platformIndex": 2,
+            "name": "2番ホーム",
+            "trackNum": "2番ホーム",
+            "from": "n003_002a",
+            "to": "n003_002b",
+            "length": 18,
+            "controlPoints": []
+          },
+          {
+            "id": "st003_003",
+            "type": "station_track",
+            "platformIndex": 3,
+            "name": "3番ホーム",
+            "trackNum": "3番ホーム",
+            "from": "n003_003a",
+            "to": "n003_003b",
+            "length": 18,
+            "controlPoints": []
+          }
+        ],
+        "nodes": [
+          {
+            "id": "n003_001a",
+            "x": 0,
+            "y": 0,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n003_001b",
+            "x": 18,
+            "y": 0,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n003_002a",
+            "x": 0,
+            "y": 3,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n003_002b",
+            "x": 18,
+            "y": 3,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n003_003a",
+            "x": 0,
+            "y": 6,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n003_003b",
+            "x": 18,
+            "y": 6,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "ex_003_001_65",
+            "x": -8,
+            "y": 3,
+            "type": "external"
+          },
+          {
+            "id": "ex_003_002_66",
+            "x": -8,
+            "y": 6,
+            "type": "external"
+          },
+          {
+            "id": "ex_003_003_67",
+            "x": 26,
+            "y": 3,
+            "type": "external"
+          },
+          {
+            "id": "ex_003_004_68",
+            "x": 26,
+            "y": 6,
+            "type": "external"
+          },
+          {
+            "id": "nx_3_128",
+            "x": -4,
+            "y": 3,
+            "type": "junction"
+          },
+          {
+            "id": "nx_3_129",
+            "x": -4,
+            "y": 6,
+            "type": "junction"
+          },
+          {
+            "id": "nx_3_130",
+            "x": 22,
+            "y": 6,
+            "type": "junction"
+          },
+          {
+            "id": "nx_3_131",
+            "x": 22,
+            "y": 3,
+            "type": "junction"
+          }
+        ],
+        "tracks": [
+          {
+            "id": "t_3_44",
+            "type": "track",
+            "from": "ex_003_004_68",
+            "to": "nx_3_130",
+            "controlPoints": []
+          },
+          {
+            "id": "t_3_45",
+            "type": "track",
+            "from": "nx_3_130",
+            "to": "n003_003b",
+            "controlPoints": [
+              {
+                "x": 20.666666666666668,
+                "y": 6.0
+              },
+              {
+                "x": 19.333333333333332,
+                "y": 6.0
+              }
+            ]
+          },
+          {
+            "id": "t_3_46",
+            "type": "track",
+            "from": "ex_003_003_67",
+            "to": "nx_3_131",
+            "controlPoints": []
+          },
+          {
+            "id": "t_3_47",
+            "type": "track",
+            "from": "nx_3_131",
+            "to": "n003_002b",
+            "controlPoints": [
+              {
+                "x": 20.666666666666668,
+                "y": 3.0
+              },
+              {
+                "x": 19.333333333333332,
+                "y": 3.0
+              }
+            ]
+          },
+          {
+            "id": "t_3_48",
+            "type": "track",
+            "from": "nx_3_131",
+            "to": "n003_001b",
+            "controlPoints": [
+              {
+                "x": 20.333333333333332,
+                "y": 3.0
+              },
+              {
+                "x": 19.666666666666668,
+                "y": 0.0
+              }
+            ]
+          },
+          {
+            "id": "t_3_51",
+            "type": "track",
+            "from": "nx_3_128",
+            "to": "ex_003_001_65",
+            "controlPoints": []
+          },
+          {
+            "id": "t_3_52",
+            "type": "track",
+            "from": "ex_003_002_66",
+            "to": "nx_3_129",
+            "controlPoints": []
+          },
+          {
+            "id": "t_3_53",
+            "type": "track",
+            "from": "nx_3_128",
+            "to": "n003_002a",
+            "controlPoints": [
+              {
+                "x": -2.666666666666667,
+                "y": 3.0
+              },
+              {
+                "x": -1.3333333333333333,
+                "y": 3.0
+              }
+            ]
+          },
+          {
+            "id": "t_3_54",
+            "type": "track",
+            "from": "nx_3_128",
+            "to": "n003_001a",
+            "controlPoints": [
+              {
+                "x": -2.333333333333333,
+                "y": 3.0
+              },
+              {
+                "x": -1.6666666666666667,
+                "y": 0.0
+              }
+            ]
+          },
+          {
+            "id": "t_3_55",
+            "type": "track",
+            "from": "nx_3_129",
+            "to": "n003_003a",
+            "controlPoints": [
+              {
+                "x": -2.666666666666667,
+                "y": 6.0
+              },
+              {
+                "x": -1.3333333333333333,
+                "y": 6.0
+              }
+            ]
+          },
+          {
+            "id": "t_3_56",
+            "type": "track",
+            "from": "nx_3_129",
+            "to": "n003_002a",
+            "controlPoints": [
+              {
+                "x": -2.333333333333333,
+                "y": 6.0
+              },
+              {
+                "x": -1.6666666666666667,
+                "y": 3.0
+              }
+            ]
+          }
+        ],
+        "externalCount": 4,
+        "flip": false,
+        "homes": [
+          {
+            "id": "home_2",
+            "position": 1,
+            "enabled": true,
+            "length": 18
+          },
+          {
+            "id": "home_3",
+            "position": 2,
+            "enabled": true,
+            "length": 18
+          }
+        ],
+        "homeOptions": [
+          {
+            "id": "home_1",
+            "position": 0,
+            "enabled": false,
+            "length": 18
+          },
+          {
+            "id": "home_2",
+            "position": 1,
+            "enabled": true,
+            "length": 18
+          },
+          {
+            "id": "home_3",
+            "position": 2,
+            "enabled": true,
+            "length": 18
+          },
+          {
+            "id": "home_4",
+            "position": 3,
+            "enabled": false,
+            "length": 18
+          }
+        ],
+        "stationTrackCount": 3
+      },
+      {
+        "id": "st_003",
+        "name": "上石神井",
+        "stationType": "REGULAR",
+        "D": 3,
+        "stationTracks": [
+          {
+            "id": "st004_001",
+            "type": "station_track",
+            "platformIndex": 1,
+            "name": "引上線",
+            "trackNum": "引上線",
+            "from": "n004_001a",
+            "to": "n004_001b",
+            "length": 18,
+            "controlPoints": []
+          },
+          {
+            "id": "st004_002",
+            "type": "station_track",
+            "platformIndex": 2,
+            "name": "1番ホーム",
+            "trackNum": "1番ホーム",
+            "from": "n004_002a",
+            "to": "n004_002b",
+            "length": 18,
+            "controlPoints": []
+          },
+          {
+            "id": "st004_003",
+            "type": "station_track",
+            "platformIndex": 3,
+            "name": "2・3番ホーム",
+            "trackNum": "2・3番ホーム",
+            "from": "n004_003a",
+            "to": "n004_003b",
+            "length": 18,
+            "controlPoints": []
+          },
+          {
+            "id": "st004_004",
+            "type": "station_track",
+            "platformIndex": 4,
+            "name": "4番ホーム",
+            "trackNum": "4番ホーム",
+            "from": "n004_004a",
+            "to": "n004_004b",
+            "length": 18,
+            "controlPoints": []
+          }
+        ],
+        "nodes": [
+          {
+            "id": "n004_001a",
+            "x": 0,
+            "y": 0,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n004_001b",
+            "x": 18,
+            "y": 0,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n004_002a",
+            "x": 0,
+            "y": 3,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n004_002b",
+            "x": 18,
+            "y": 3,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n004_003a",
+            "x": 0,
+            "y": 6,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n004_003b",
+            "x": 18,
+            "y": 6,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n004_004a",
+            "x": 0,
+            "y": 9,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n004_004b",
+            "x": 18,
+            "y": 9,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "ex_004_001_69",
+            "x": -22,
+            "y": 6,
+            "type": "external"
+          },
+          {
+            "id": "ex_004_002_70",
+            "x": 30,
+            "y": 3,
+            "type": "external"
+          },
+          {
+            "id": "ex_004_003_71",
+            "x": 30,
+            "y": 6,
+            "type": "external"
+          },
+          {
+            "id": "ex_004_004_72",
+            "x": -22,
+            "y": 9,
+            "type": "external"
+          },
+          {
+            "id": "nx_4_132",
+            "x": 22,
+            "y": 3,
+            "type": "junction"
+          },
+          {
+            "id": "nx_4_133",
+            "x": 22,
+            "y": 6,
+            "type": "junction"
+          },
+          {
+            "id": "nx_4_138",
+            "x": 26,
+            "y": 6,
+            "type": "junction"
+          },
+          {
+            "id": "nx_4_139",
+            "x": 26,
+            "y": 3,
+            "type": "junction"
+          },
+          {
+            "id": "nx_4_144",
+            "x": -4,
+            "y": 0,
+            "type": "junction"
+          },
+          {
+            "id": "nx_4_145",
+            "x": -4,
+            "y": 3,
+            "type": "junction"
+          },
+          {
+            "id": "nx_4_146",
+            "x": -4,
+            "y": 6,
+            "type": "junction"
+          },
+          {
+            "id": "nx_4_147",
+            "x": -4,
+            "y": 9,
+            "type": "junction"
+          },
+          {
+            "id": "nx_4_148",
+            "x": -8,
+            "y": 6,
+            "type": "junction"
+          },
+          {
+            "id": "nx_4_149",
+            "x": -16,
+            "y": 6,
+            "type": "junction"
+          },
+          {
+            "id": "nx_4_154",
+            "x": -8,
+            "y": 3,
+            "type": "junction"
+          },
+          {
+            "id": "nx_4_155",
+            "x": -8,
+            "y": 0,
+            "type": "junction"
+          },
+          {
+            "id": "nx_4_156",
+            "x": -12,
+            "y": 0,
+            "type": "junction"
+          },
+          {
+            "id": "nx_4_157",
+            "x": -16,
+            "y": 0,
+            "type": "junction"
+          },
+          {
+            "id": "nx_4_159",
+            "x": -18,
+            "y": 9,
+            "type": "junction"
+          },
+          {
+            "id": "nx_4_160",
+            "x": -18,
+            "y": 6,
+            "type": "junction"
+          },
+          {
+            "id": "nx_4_161",
+            "x": -14,
+            "y": 3,
+            "type": "junction"
+          },
+          {
+            "id": "nx_4_162",
+            "x": -14,
+            "y": 9,
+            "type": "junction"
+          }
+        ],
+        "tracks": [
+          {
+            "id": "t_4_58",
+            "type": "track",
+            "from": "n004_001b",
+            "to": "nx_4_132",
+            "controlPoints": [
+              {
+                "x": 19.666666666666668,
+                "y": 0.0
+              },
+              {
+                "x": 20.333333333333332,
+                "y": 3.0
+              }
+            ]
+          },
+          {
+            "id": "t_4_59",
+            "type": "track",
+            "from": "nx_4_132",
+            "to": "n004_002b",
+            "controlPoints": [
+              {
+                "x": 20.666666666666668,
+                "y": 3.0
+              },
+              {
+                "x": 19.333333333333332,
+                "y": 3.0
+              }
+            ]
+          },
+          {
+            "id": "t_4_61",
+            "type": "track",
+            "from": "nx_4_133",
+            "to": "n004_003b",
+            "controlPoints": [
+              {
+                "x": 20.666666666666668,
+                "y": 6.0
+              },
+              {
+                "x": 19.333333333333332,
+                "y": 6.0
+              }
+            ]
+          },
+          {
+            "id": "t_4_62",
+            "type": "track",
+            "from": "nx_4_133",
+            "to": "n004_004b",
+            "controlPoints": [
+              {
+                "x": 20.333333333333332,
+                "y": 6.0
+              },
+              {
+                "x": 19.666666666666668,
+                "y": 9.0
+              }
+            ]
+          },
+          {
+            "id": "t_4_87",
+            "type": "track",
+            "from": "nx_4_139",
+            "to": "ex_004_002_70",
+            "controlPoints": []
+          },
+          {
+            "id": "t_4_88",
+            "type": "track",
+            "from": "nx_4_139",
+            "to": "nx_4_133",
+            "controlPoints": [
+              {
+                "x": 24.333333333333332,
+                "y": 3.0
+              },
+              {
+                "x": 23.666666666666668,
+                "y": 6.0
+              }
+            ]
+          },
+          {
+            "id": "t_4_89",
+            "type": "track",
+            "from": "nx_4_138",
+            "to": "ex_004_003_71",
+            "controlPoints": []
+          },
+          {
+            "id": "t_4_90",
+            "type": "track",
+            "from": "nx_4_138",
+            "to": "nx_4_133",
+            "controlPoints": [
+              {
+                "x": 24.666666666666668,
+                "y": 6.0
+              },
+              {
+                "x": 23.333333333333332,
+                "y": 6.0
+              }
+            ]
+          },
+          {
+            "id": "t_4_91",
+            "type": "track",
+            "from": "nx_4_132",
+            "to": "nx_4_139",
+            "controlPoints": [
+              {
+                "x": 23.333333333333332,
+                "y": 3.0
+              },
+              {
+                "x": 24.666666666666668,
+                "y": 3.0
+              }
+            ]
+          },
+          {
+            "id": "t_4_103",
+            "type": "track",
+            "from": "nx_4_148",
+            "to": "nx_4_149",
+            "controlPoints": []
+          },
+          {
+            "id": "t_4_110",
+            "type": "track",
+            "from": "nx_4_147",
+            "to": "n004_003a",
+            "controlPoints": [
+              {
+                "x": -2.333333333333333,
+                "y": 9.0
+              },
+              {
+                "x": -1.6666666666666667,
+                "y": 6.0
+              }
+            ]
+          },
+          {
+            "id": "t_4_115",
+            "type": "track",
+            "from": "nx_4_146",
+            "to": "n004_004a",
+            "controlPoints": [
+              {
+                "x": -2.333333333333333,
+                "y": 6.0
+              },
+              {
+                "x": -1.6666666666666667,
+                "y": 9.0
+              }
+            ]
+          },
+          {
+            "id": "t_4_116",
+            "type": "track",
+            "from": "nx_4_146",
+            "to": "nx_4_148",
+            "controlPoints": [
+              {
+                "x": -5.333333333333333,
+                "y": 6.0
+              },
+              {
+                "x": -6.666666666666667,
+                "y": 6.0
+              }
+            ]
+          },
+          {
+            "id": "t_4_117",
+            "type": "track",
+            "from": "nx_4_147",
+            "to": "n004_004a",
+            "controlPoints": [
+              {
+                "x": -2.666666666666667,
+                "y": 9.0
+              },
+              {
+                "x": -1.3333333333333333,
+                "y": 9.0
+              }
+            ]
+          },
+          {
+            "id": "t_4_118",
+            "type": "track",
+            "from": "nx_4_146",
+            "to": "n004_003a",
+            "controlPoints": [
+              {
+                "x": -5.333333333333333,
+                "y": 6.0
+              },
+              {
+                "x": -1.3333333333333333,
+                "y": 6.0
+              }
+            ]
+          },
+          {
+            "id": "t_4_120",
+            "type": "track",
+            "from": "nx_4_145",
+            "to": "n004_001a",
+            "controlPoints": [
+              {
+                "x": -2.333333333333333,
+                "y": 3.0
+              },
+              {
+                "x": -1.6666666666666667,
+                "y": 0.0
+              }
+            ]
+          },
+          {
+            "id": "t_4_121",
+            "type": "track",
+            "from": "nx_4_157",
+            "to": "nx_4_156",
+            "controlPoints": []
+          },
+          {
+            "id": "t_4_122",
+            "type": "track",
+            "from": "n004_002a",
+            "to": "nx_4_145",
+            "controlPoints": [
+              {
+                "x": -1.3333333333333333,
+                "y": 3.0
+              },
+              {
+                "x": -2.666666666666667,
+                "y": 3.0
+              }
+            ]
+          },
+          {
+            "id": "t_4_126",
+            "type": "track",
+            "from": "nx_4_154",
+            "to": "nx_4_156",
+            "controlPoints": [
+              {
+                "x": -9.666666666666666,
+                "y": 3.0
+              },
+              {
+                "x": -10.333333333333334,
+                "y": 0.0
+              }
+            ]
+          },
+          {
+            "id": "t_4_127",
+            "type": "track",
+            "from": "nx_4_155",
+            "to": "nx_4_144",
+            "controlPoints": []
+          },
+          {
+            "id": "t_4_128",
+            "type": "track",
+            "from": "nx_4_144",
+            "to": "n004_002a",
+            "controlPoints": [
+              {
+                "x": -2.333333333333333,
+                "y": 0.0
+              },
+              {
+                "x": -1.6666666666666667,
+                "y": 3.0
+              }
+            ]
+          },
+          {
+            "id": "t_4_129",
+            "type": "track",
+            "from": "nx_4_155",
+            "to": "nx_4_156",
+            "controlPoints": [
+              {
+                "x": -9.333333333333334,
+                "y": 0.0
+              },
+              {
+                "x": -10.666666666666666,
+                "y": 0.0
+              }
+            ]
+          },
+          {
+            "id": "t_4_131",
+            "type": "track",
+            "from": "nx_4_154",
+            "to": "nx_4_146",
+            "controlPoints": [
+              {
+                "x": -6.333333333333333,
+                "y": 3.0
+              },
+              {
+                "x": -5.666666666666667,
+                "y": 6.0
+              }
+            ]
+          },
+          {
+            "id": "t_4_132",
+            "type": "track",
+            "from": "nx_4_145",
+            "to": "nx_4_148",
+            "controlPoints": [
+              {
+                "x": -5.666666666666667,
+                "y": 3.0
+              },
+              {
+                "x": -6.333333333333333,
+                "y": 6.0
+              }
+            ]
+          },
+          {
+            "id": "t_4_133",
+            "type": "track",
+            "from": "nx_4_154",
+            "to": "nx_4_145",
+            "controlPoints": [
+              {
+                "x": -6.666666666666667,
+                "y": 3.0
+              },
+              {
+                "x": -5.333333333333333,
+                "y": 3.0
+              }
+            ]
+          },
+          {
+            "id": "t_4_134",
+            "type": "track",
+            "from": "nx_4_144",
+            "to": "n004_001a",
+            "controlPoints": [
+              {
+                "x": -2.666666666666667,
+                "y": 0.0
+              },
+              {
+                "x": -1.3333333333333333,
+                "y": 0.0
+              }
+            ]
+          },
+          {
+            "id": "t_4_138",
+            "type": "track",
+            "from": "nx_4_161",
+            "to": "nx_4_154",
+            "controlPoints": [
+              {
+                "x": -12.0,
+                "y": 3.0
+              },
+              {
+                "x": -6.0,
+                "y": 3.0
+              }
+            ]
+          },
+          {
+            "id": "t_4_140",
+            "type": "track",
+            "from": "nx_4_160",
+            "to": "nx_4_161",
+            "controlPoints": [
+              {
+                "x": -16.333333333333332,
+                "y": 6.0
+              },
+              {
+                "x": -15.666666666666666,
+                "y": 3.0
+              }
+            ]
+          },
+          {
+            "id": "t_4_142",
+            "type": "track",
+            "from": "nx_4_159",
+            "to": "nx_4_162",
+            "controlPoints": []
+          },
+          {
+            "id": "t_4_143",
+            "type": "track",
+            "from": "nx_4_159",
+            "to": "ex_004_004_72",
+            "controlPoints": [
+              {
+                "x": -19.333333333333332,
+                "y": 9.0
+              },
+              {
+                "x": -20.666666666666668,
+                "y": 9.0
+              }
+            ]
+          },
+          {
+            "id": "t_4_144",
+            "type": "track",
+            "from": "nx_4_160",
+            "to": "ex_004_001_69",
+            "controlPoints": [
+              {
+                "x": -19.333333333333332,
+                "y": 6.0
+              },
+              {
+                "x": -20.666666666666668,
+                "y": 6.0
+              }
+            ]
+          },
+          {
+            "id": "t_4_145",
+            "type": "track",
+            "from": "nx_4_162",
+            "to": "nx_4_147",
+            "controlPoints": [
+              {
+                "x": -10.666666666666666,
+                "y": 9.0
+              },
+              {
+                "x": -7.333333333333334,
+                "y": 9.0
+              }
+            ]
+          }
+        ],
+        "externalCount": 4,
+        "flip": false,
+        "homes": [
+          {
+            "id": "home_3",
+            "position": 2,
+            "enabled": true,
+            "length": 18
+          },
+          {
+            "id": "home_4",
+            "position": 3,
+            "enabled": true,
+            "length": 18
+          }
+        ],
+        "homeOptions": [
+          {
+            "id": "home_1",
+            "position": 0,
+            "enabled": false,
+            "length": 18
+          },
+          {
+            "id": "home_2",
+            "position": 1,
+            "enabled": false,
+            "length": 18
+          },
+          {
+            "id": "home_3",
+            "position": 2,
+            "enabled": true,
+            "length": 18
+          },
+          {
+            "id": "home_4",
+            "position": 3,
+            "enabled": true,
+            "length": 18
+          },
+          {
+            "id": "home_5",
+            "position": 4,
+            "enabled": false,
+            "length": 18
+          }
+        ],
+        "stationTrackCount": 4
+      },
+      {
+        "id": "st_004",
+        "name": "田無",
+        "stationType": "REGULAR",
+        "D": 3,
+        "stationTracks": [
+          {
+            "id": "st005_001",
+            "type": "station_track",
+            "platformIndex": 1,
+            "name": "4番ホーム",
+            "trackNum": "4番ホーム",
+            "from": "n005_001a",
+            "to": "n005_001b",
+            "length": 18,
+            "controlPoints": []
+          },
+          {
+            "id": "st005_002",
+            "type": "station_track",
+            "platformIndex": 2,
+            "name": "2・3番ホーム",
+            "trackNum": "2・3番ホーム",
+            "from": "n005_002a",
+            "to": "n005_002b",
+            "length": 18,
+            "controlPoints": []
+          },
+          {
+            "id": "st005_003",
+            "type": "station_track",
+            "platformIndex": 3,
+            "name": "1番ホーム",
+            "trackNum": "1番ホーム",
+            "from": "n005_003a",
+            "to": "n005_003b",
+            "length": 18,
+            "controlPoints": []
+          }
+        ],
+        "nodes": [
+          {
+            "id": "n005_001a",
+            "x": 0,
+            "y": 0,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n005_001b",
+            "x": 18,
+            "y": 0,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n005_002a",
+            "x": 0,
+            "y": 3,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n005_002b",
+            "x": 18,
+            "y": 3,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n005_003a",
+            "x": 0,
+            "y": 6,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n005_003b",
+            "x": 18,
+            "y": 6,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "ex_005_001_73",
+            "x": -12,
+            "y": 1,
+            "type": "external"
+          },
+          {
+            "id": "ex_005_002_74",
+            "x": -12,
+            "y": 5,
+            "type": "external"
+          },
+          {
+            "id": "ex_005_003_75",
+            "x": 34,
+            "y": 1,
+            "type": "external"
+          },
+          {
+            "id": "ex_005_004_76",
+            "x": 34,
+            "y": 5,
+            "type": "external"
+          },
+          {
+            "id": "nx_5_164",
+            "x": -4,
+            "y": 2,
+            "type": "junction"
+          },
+          {
+            "id": "nx_5_165",
+            "x": -4,
+            "y": 4,
+            "type": "junction"
+          },
+          {
+            "id": "nx_5_166",
+            "x": -8,
+            "y": 1,
+            "type": "junction"
+          },
+          {
+            "id": "nx_5_167",
+            "x": -8,
+            "y": 5,
+            "type": "junction"
+          },
+          {
+            "id": "nx_5_170",
+            "x": 22,
+            "y": 5,
+            "type": "junction"
+          },
+          {
+            "id": "nx_5_172",
+            "x": 22,
+            "y": 2,
+            "type": "junction"
+          },
+          {
+            "id": "nx_5_173",
+            "x": 26,
+            "y": 3,
+            "type": "junction"
+          },
+          {
+            "id": "nx_5_176",
+            "x": 34,
+            "y": 3,
+            "type": "junction"
+          },
+          {
+            "id": "nx_5_178",
+            "x": 30,
+            "y": 1,
+            "type": "junction"
+          }
+        ],
+        "tracks": [
+          {
+            "id": "t_5_147",
+            "type": "track",
+            "from": "nx_5_164",
+            "to": "n005_002a",
+            "controlPoints": [
+              {
+                "x": -2.666666666666667,
+                "y": 2.3333333333333335
+              },
+              {
+                "x": -1.3743685418725535,
+                "y": 3.0
+              }
+            ]
+          },
+          {
+            "id": "t_5_149",
+            "type": "track",
+            "from": "nx_5_165",
+            "to": "n005_002a",
+            "controlPoints": [
+              {
+                "x": -2.666666666666667,
+                "y": 3.6666666666666665
+              },
+              {
+                "x": -1.3743685418725535,
+                "y": 3.0
+              }
+            ]
+          },
+          {
+            "id": "t_5_150",
+            "type": "track",
+            "from": "nx_5_166",
+            "to": "ex_005_001_73",
+            "controlPoints": []
+          },
+          {
+            "id": "t_5_151",
+            "type": "track",
+            "from": "ex_005_002_74",
+            "to": "nx_5_167",
+            "controlPoints": []
+          },
+          {
+            "id": "t_5_152",
+            "type": "track",
+            "from": "nx_5_167",
+            "to": "nx_5_165",
+            "controlPoints": [
+              {
+                "x": -6.6256314581274465,
+                "y": 5.0
+              },
+              {
+                "x": -5.333333333333333,
+                "y": 4.333333333333334
+              }
+            ]
+          },
+          {
+            "id": "t_5_153",
+            "type": "track",
+            "from": "nx_5_164",
+            "to": "nx_5_166",
+            "controlPoints": [
+              {
+                "x": -5.333333333333333,
+                "y": 1.6666666666666665
+              },
+              {
+                "x": -6.6256314581274465,
+                "y": 1.0
+              }
+            ]
+          },
+          {
+            "id": "t_5_154",
+            "type": "track",
+            "from": "n005_003a",
+            "to": "nx_5_167",
+            "controlPoints": [
+              {
+                "x": -2.6874192494328497,
+                "y": 6.0
+              },
+              {
+                "x": -5.31258075056715,
+                "y": 5.0
+              }
+            ]
+          },
+          {
+            "id": "t_5_155",
+            "type": "track",
+            "from": "n005_001a",
+            "to": "nx_5_166",
+            "controlPoints": [
+              {
+                "x": -2.6874192494328497,
+                "y": 0.0
+              },
+              {
+                "x": -5.31258075056715,
+                "y": 1.0
+              }
+            ]
+          },
+          {
+            "id": "t_5_163",
+            "type": "track",
+            "from": "ex_005_003_75",
+            "to": "nx_5_178",
+            "controlPoints": []
+          },
+          {
+            "id": "t_5_165",
+            "type": "track",
+            "from": "nx_5_173",
+            "to": "nx_5_178",
+            "controlPoints": [
+              {
+                "x": 27.49071198499986,
+                "y": 3.0
+              },
+              {
+                "x": 28.50928801500014,
+                "y": 1.0
+              }
+            ]
+          },
+          {
+            "id": "t_5_169",
+            "type": "track",
+            "from": "nx_5_176",
+            "to": "nx_5_173",
+            "controlPoints": [
+              {
+                "x": 31.333333333333332,
+                "y": 3.0
+              },
+              {
+                "x": 28.666666666666668,
+                "y": 3.0
+              }
+            ]
+          },
+          {
+            "id": "t_5_172",
+            "type": "track",
+            "from": "nx_5_173",
+            "to": "nx_5_172",
+            "controlPoints": [
+              {
+                "x": 24.625631458127447,
+                "y": 3.0
+              },
+              {
+                "x": 23.374368541872553,
+                "y": 2.0
+              }
+            ]
+          },
+          {
+            "id": "t_5_179",
+            "type": "track",
+            "from": "nx_5_173",
+            "to": "nx_5_170",
+            "controlPoints": [
+              {
+                "x": 24.50928801500014,
+                "y": 3.0
+              },
+              {
+                "x": 23.49071198499986,
+                "y": 5.0
+              }
+            ]
+          },
+          {
+            "id": "t_5_181",
+            "type": "track",
+            "from": "nx_5_170",
+            "to": "n005_003b",
+            "controlPoints": [
+              {
+                "x": 20.625631458127447,
+                "y": 5.0
+              },
+              {
+                "x": 19.374368541872553,
+                "y": 6.0
+              }
+            ]
+          },
+          {
+            "id": "t_5_182",
+            "type": "track",
+            "from": "nx_5_170",
+            "to": "n005_002b",
+            "controlPoints": [
+              {
+                "x": 20.50928801500014,
+                "y": 5.0
+              },
+              {
+                "x": 19.49071198499986,
+                "y": 3.0
+              }
+            ]
+          },
+          {
+            "id": "t_5_184",
+            "type": "track",
+            "from": "nx_5_170",
+            "to": "ex_005_004_76",
+            "controlPoints": [
+              {
+                "x": 18.0,
+                "y": 5.0
+              },
+              {
+                "x": 30.0,
+                "y": 5.0
+              }
+            ]
+          },
+          {
+            "id": "t_5_185",
+            "type": "track",
+            "from": "nx_5_172",
+            "to": "n005_001b",
+            "controlPoints": [
+              {
+                "x": 20.50928801500014,
+                "y": 2.0
+              },
+              {
+                "x": 19.49071198499986,
+                "y": 0.0
+              }
+            ]
+          },
+          {
+            "id": "t_5_186",
+            "type": "track",
+            "from": "n005_001b",
+            "to": "nx_5_178",
+            "controlPoints": [
+              {
+                "x": 22.013864859597433,
+                "y": 0.0
+              },
+              {
+                "x": 25.986135140402567,
+                "y": 1.0
+              }
+            ]
+          }
+        ],
+        "externalCount": 4,
+        "flip": false,
+        "homes": [
+          {
+            "id": "home_2",
+            "position": 1,
+            "enabled": true,
+            "length": 18
+          },
+          {
+            "id": "home_3",
+            "position": 2,
+            "enabled": true,
+            "length": 18
+          }
+        ],
+        "homeOptions": [
+          {
+            "id": "home_1",
+            "position": 0,
+            "enabled": false,
+            "length": 18
+          },
+          {
+            "id": "home_2",
+            "position": 1,
+            "enabled": true,
+            "length": 18
+          },
+          {
+            "id": "home_3",
+            "position": 2,
+            "enabled": true,
+            "length": 18
+          },
+          {
+            "id": "home_4",
+            "position": 3,
+            "enabled": false,
+            "length": 18
+          }
+        ],
+        "stationTrackCount": 3
+      },
+      {
+        "id": "st_005",
+        "name": "小平",
+        "stationType": "JUNCTION",
+        "D": 3,
+        "stationTracks": [
+          {
+            "id": "st006_001",
+            "type": "station_track",
+            "platformIndex": 1,
+            "name": "1番ホーム",
+            "trackNum": "1番ホーム",
+            "from": "n006_001a",
+            "to": "n006_001b",
+            "length": 18,
+            "controlPoints": []
+          },
+          {
+            "id": "st006_002",
+            "type": "station_track",
+            "platformIndex": 2,
+            "name": "2番ホーム",
+            "trackNum": "2番ホーム",
+            "from": "n006_002a",
+            "to": "n006_002b",
+            "length": 18,
+            "controlPoints": []
+          },
+          {
+            "id": "st006_003",
+            "type": "station_track",
+            "platformIndex": 3,
+            "name": "3番ホーム",
+            "trackNum": "3番ホーム",
+            "from": "n006_003a",
+            "to": "n006_003b",
+            "length": 18,
+            "controlPoints": []
+          },
+          {
+            "id": "st006_004",
+            "type": "station_track",
+            "platformIndex": 4,
+            "name": "4番ホーム",
+            "trackNum": "4番ホーム",
+            "from": "n006_004a",
+            "to": "n006_004b",
+            "length": 18,
+            "controlPoints": []
+          }
+        ],
+        "nodes": [
+          {
+            "id": "n006_001a",
+            "x": 0,
+            "y": 0,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n006_001b",
+            "x": 18,
+            "y": 0,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n006_002a",
+            "x": 0,
+            "y": 3,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n006_002b",
+            "x": 18,
+            "y": 3,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n006_003a",
+            "x": 0,
+            "y": 6,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n006_003b",
+            "x": 18,
+            "y": 6,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n006_004a",
+            "x": 0,
+            "y": 9,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n006_004b",
+            "x": 18,
+            "y": 9,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "nx_6_183",
+            "x": -12,
+            "y": 5,
+            "type": "junction"
+          },
+          {
+            "id": "nx_6_185",
+            "x": -8,
+            "y": 5,
+            "type": "junction"
+          },
+          {
+            "id": "nx_6_188",
+            "x": -4,
+            "y": 3,
+            "type": "junction"
+          },
+          {
+            "id": "nx_6_189",
+            "x": -4,
+            "y": 7,
+            "type": "junction"
+          },
+          {
+            "id": "nx_6_190",
+            "x": -4,
+            "y": 5,
+            "type": "junction"
+          },
+          {
+            "id": "nx_6_191",
+            "x": 22,
+            "y": 9,
+            "type": "junction"
+          },
+          {
+            "id": "nx_6_192",
+            "x": 22,
+            "y": 6,
+            "type": "junction"
+          },
+          {
+            "id": "nx_6_195",
+            "x": 22,
+            "y": 3,
+            "type": "junction"
+          },
+          {
+            "id": "nx_6_196",
+            "x": 22,
+            "y": 0,
+            "type": "junction"
+          },
+          {
+            "id": "nx_6_197",
+            "x": 26,
+            "y": -4,
+            "type": "junction"
+          },
+          {
+            "id": "nx_6_198",
+            "x": 29,
+            "y": -4,
+            "type": "junction"
+          },
+          {
+            "id": "nx_6_200",
+            "x": 26,
+            "y": 13,
+            "type": "junction"
+          },
+          {
+            "id": "ex_006_001_77",
+            "x": -12,
+            "y": 3,
+            "type": "external"
+          },
+          {
+            "id": "ex_006_002_78",
+            "x": -12,
+            "y": 7,
+            "type": "external"
+          },
+          {
+            "id": "ex_006_003_79",
+            "x": 29,
+            "y": -6,
+            "type": "external"
+          },
+          {
+            "id": "ex_006_004_80",
+            "x": 26,
+            "y": -6,
+            "type": "external"
+          },
+          {
+            "id": "ex_006_005_181",
+            "x": 26,
+            "y": 15,
+            "type": "external"
+          },
+          {
+            "id": "ex_006_006_182",
+            "x": 29,
+            "y": 15,
+            "type": "external"
+          },
+          {
+            "id": "nx_6_234",
+            "x": 29,
+            "y": 13,
+            "type": "junction"
+          }
+        ],
+        "tracks": [
+          {
+            "id": "t_6_192",
+            "type": "track",
+            "from": "nx_6_189",
+            "to": "n006_004a",
+            "controlPoints": [
+              {
+                "x": -2.5092880150001404,
+                "y": 7.0
+              },
+              {
+                "x": -1.4907119849998598,
+                "y": 9.0
+              }
+            ]
+          },
+          {
+            "id": "t_6_193",
+            "type": "track",
+            "from": "nx_6_189",
+            "to": "n006_003a",
+            "controlPoints": [
+              {
+                "x": -2.6256314581274465,
+                "y": 7.0
+              },
+              {
+                "x": -1.3743685418725535,
+                "y": 6.0
+              }
+            ]
+          },
+          {
+            "id": "t_6_196",
+            "type": "track",
+            "from": "nx_6_188",
+            "to": "n006_001a",
+            "controlPoints": [
+              {
+                "x": -2.333333333333333,
+                "y": 3.0
+              },
+              {
+                "x": -1.6666666666666667,
+                "y": 0.0
+              }
+            ]
+          },
+          {
+            "id": "t_6_199",
+            "type": "track",
+            "from": "nx_6_185",
+            "to": "nx_6_183",
+            "controlPoints": []
+          },
+          {
+            "id": "t_6_202",
+            "type": "track",
+            "from": "nx_6_190",
+            "to": "n006_002a",
+            "controlPoints": [
+              {
+                "x": -2.5092880150001404,
+                "y": 5.0
+              },
+              {
+                "x": -1.4907119849998598,
+                "y": 3.0
+              }
+            ]
+          },
+          {
+            "id": "t_6_203",
+            "type": "track",
+            "from": "nx_6_190",
+            "to": "n006_001a",
+            "controlPoints": [
+              {
+                "x": -1.8656252541890503,
+                "y": 5.0
+              },
+              {
+                "x": -2.1343747458109497,
+                "y": 0.0
+              }
+            ]
+          },
+          {
+            "id": "t_6_204",
+            "type": "track",
+            "from": "n006_002a",
+            "to": "nx_6_188",
+            "controlPoints": [
+              {
+                "x": -1.3333333333333333,
+                "y": 3.0
+              },
+              {
+                "x": -5.333333333333333,
+                "y": 3.0
+              }
+            ]
+          },
+          {
+            "id": "t_6_206",
+            "type": "track",
+            "from": "nx_6_189",
+            "to": "nx_6_185",
+            "controlPoints": [
+              {
+                "x": -5.49071198499986,
+                "y": 7.0
+              },
+              {
+                "x": -6.50928801500014,
+                "y": 5.0
+              }
+            ]
+          },
+          {
+            "id": "t_6_207",
+            "type": "track",
+            "from": "nx_6_185",
+            "to": "nx_6_190",
+            "controlPoints": [
+              {
+                "x": -6.666666666666667,
+                "y": 5.0
+              },
+              {
+                "x": -5.333333333333333,
+                "y": 5.0
+              }
+            ]
+          },
+          {
+            "id": "t_6_212",
+            "type": "track",
+            "from": "nx_6_195",
+            "to": "n006_003b",
+            "controlPoints": [
+              {
+                "x": 20.333333333333332,
+                "y": 3.0
+              },
+              {
+                "x": 19.666666666666668,
+                "y": 6.0
+              }
+            ]
+          },
+          {
+            "id": "t_6_213",
+            "type": "track",
+            "from": "n006_002b",
+            "to": "nx_6_192",
+            "controlPoints": [
+              {
+                "x": 19.666666666666668,
+                "y": 3.0
+              },
+              {
+                "x": 20.333333333333332,
+                "y": 6.0
+              }
+            ]
+          },
+          {
+            "id": "t_6_217",
+            "type": "track",
+            "from": "nx_6_191",
+            "to": "n006_004b",
+            "controlPoints": [
+              {
+                "x": 20.666666666666668,
+                "y": 9.0
+              },
+              {
+                "x": 19.333333333333332,
+                "y": 9.0
+              }
+            ]
+          },
+          {
+            "id": "t_6_218",
+            "type": "track",
+            "from": "n006_001b",
+            "to": "nx_6_196",
+            "controlPoints": [
+              {
+                "x": 19.333333333333332,
+                "y": 0.0
+              },
+              {
+                "x": 20.666666666666668,
+                "y": 0.0
+              }
+            ]
+          },
+          {
+            "id": "t_6_223",
+            "type": "track",
+            "from": "nx_6_200",
+            "to": "nx_6_191",
+            "controlPoints": [
+              {
+                "x": 26.0,
+                "y": 11.114381916835873
+              },
+              {
+                "x": 23.885618083164125,
+                "y": 9.0
+              }
+            ]
+          },
+          {
+            "id": "t_6_225",
+            "type": "track",
+            "from": "nx_6_196",
+            "to": "nx_6_197",
+            "controlPoints": [
+              {
+                "x": 23.885618083164125,
+                "y": 0.0
+              },
+              {
+                "x": 26.0,
+                "y": -2.114381916835873
+              }
+            ]
+          },
+          {
+            "id": "t_6_226",
+            "type": "track",
+            "from": "nx_6_195",
+            "to": "nx_6_198",
+            "controlPoints": [
+              {
+                "x": 25.29983164553722,
+                "y": 3.0
+              },
+              {
+                "x": 29.0,
+                "y": -0.7001683544627784
+              }
+            ]
+          },
+          {
+            "id": "t_6_292",
+            "type": "track",
+            "from": "nx_6_234",
+            "to": "nx_6_192",
+            "controlPoints": [
+              {
+                "x": 29.0,
+                "y": 9.700168354462779
+              },
+              {
+                "x": 25.29983164553722,
+                "y": 6.0
+              }
+            ]
+          },
+          {
+            "id": "t_6_293",
+            "type": "track",
+            "from": "nx_6_188",
+            "to": "ex_006_001_77",
+            "controlPoints": [
+              {
+                "x": -6.666666666666666,
+                "y": 3.0
+              },
+              {
+                "x": -9.333333333333334,
+                "y": 3.0
+              }
+            ]
+          },
+          {
+            "id": "t_6_294",
+            "type": "track",
+            "from": "ex_006_002_78",
+            "to": "nx_6_189",
+            "controlPoints": [
+              {
+                "x": -9.333333333333334,
+                "y": 7.0
+              },
+              {
+                "x": -6.666666666666666,
+                "y": 7.0
+              }
+            ]
+          },
+          {
+            "id": "t_6_295",
+            "type": "track",
+            "from": "nx_6_200",
+            "to": "ex_006_005_181",
+            "controlPoints": [
+              {
+                "x": 26.0,
+                "y": 13.666666666666666
+              },
+              {
+                "x": 26.0,
+                "y": 14.333333333333334
+              }
+            ]
+          },
+          {
+            "id": "t_6_296",
+            "type": "track",
+            "from": "ex_006_006_182",
+            "to": "nx_6_234",
+            "controlPoints": [
+              {
+                "x": 29.0,
+                "y": 14.333333333333334
+              },
+              {
+                "x": 29.0,
+                "y": 13.666666666666666
+              }
+            ]
+          },
+          {
+            "id": "t_6_297",
+            "type": "track",
+            "from": "nx_6_198",
+            "to": "ex_006_003_79",
+            "controlPoints": [
+              {
+                "x": 29.0,
+                "y": -4.666666666666667
+              },
+              {
+                "x": 29.0,
+                "y": -5.333333333333333
+              }
+            ]
+          },
+          {
+            "id": "t_6_298",
+            "type": "track",
+            "from": "ex_006_004_80",
+            "to": "nx_6_197",
+            "controlPoints": [
+              {
+                "x": 26.0,
+                "y": -5.333333333333333
+              },
+              {
+                "x": 26.0,
+                "y": -4.666666666666667
+              }
+            ]
+          },
+          {
+            "id": "t_11_299",
+            "type": "track",
+            "from": "ex_006_003_79",
+            "to": "nx_6_198",
+            "controlPoints": []
+          },
+          {
+            "id": "t_11_300",
+            "type": "track",
+            "from": "ex_006_004_80",
+            "to": "nx_6_197",
+            "controlPoints": []
+          },
+          {
+            "id": "t_11_301",
+            "type": "track",
+            "from": "nx_6_200",
+            "to": "ex_006_005_181",
+            "controlPoints": []
+          },
+          {
+            "id": "t_11_302",
+            "type": "track",
+            "from": "nx_6_234",
+            "to": "ex_006_006_182",
+            "controlPoints": []
+          },
+          {
+            "id": "t_11_318",
+            "type": "track",
+            "from": "nx_6_188",
+            "to": "n006_002a",
+            "controlPoints": [
+              {
+                "x": -2.666666666666667,
+                "y": 3.0
+              },
+              {
+                "x": -1.3333333333333333,
+                "y": 3.0
+              }
+            ]
+          },
+          {
+            "id": "t_11_323",
+            "type": "track",
+            "from": "nx_6_183",
+            "to": "nx_6_185",
+            "controlPoints": [
+              {
+                "x": -10.666666666666666,
+                "y": 5.0
+              },
+              {
+                "x": -9.333333333333334,
+                "y": 5.0
+              }
+            ]
+          },
+          {
+            "id": "t_11_330",
+            "type": "track",
+            "from": "nx_6_189",
+            "to": "ex_006_002_78",
+            "controlPoints": [
+              {
+                "x": -1.3333333333333335,
+                "y": 7.0
+              },
+              {
+                "x": -9.333333333333334,
+                "y": 7.0
+              }
+            ]
+          }
+        ],
+        "externalCount": 6,
+        "flip": false,
+        "homes": [
+          {
+            "id": "home_2",
+            "position": 1,
+            "enabled": true,
+            "length": 18
+          },
+          {
+            "id": "home_4",
+            "position": 3,
+            "enabled": true,
+            "length": 18
+          }
+        ],
+        "homeOptions": [
+          {
+            "id": "home_1",
+            "position": 0,
+            "enabled": false,
+            "length": 18
+          },
+          {
+            "id": "home_2",
+            "position": 1,
+            "enabled": true,
+            "length": 18
+          },
+          {
+            "id": "home_3",
+            "position": 2,
+            "enabled": false,
+            "length": 18
+          },
+          {
+            "id": "home_4",
+            "position": 3,
+            "enabled": true,
+            "length": 18
+          },
+          {
+            "id": "home_5",
+            "position": 4,
+            "enabled": false,
+            "length": 18
+          }
+        ],
+        "stationTrackCount": 4
+      },
+      {
+        "id": "st_006",
+        "name": "新所沢",
+        "stationType": "REGULAR",
+        "D": 3,
+        "stationTracks": [
+          {
+            "id": "st007_001",
+            "type": "station_track",
+            "platformIndex": 1,
+            "name": "1番ホーム",
+            "trackNum": "1番ホーム",
+            "from": "n007_001a",
+            "to": "n007_001b",
+            "length": 18,
+            "controlPoints": []
+          },
+          {
+            "id": "st007_002",
+            "type": "station_track",
+            "platformIndex": 2,
+            "name": "2番ホーム",
+            "trackNum": "2番ホーム",
+            "from": "n007_002a",
+            "to": "n007_002b",
+            "length": 18,
+            "controlPoints": []
+          },
+          {
+            "id": "st007_003",
+            "type": "station_track",
+            "platformIndex": 3,
+            "name": "3番ホーム",
+            "trackNum": "3番ホーム",
+            "from": "n007_003a",
+            "to": "n007_003b",
+            "length": 18,
+            "controlPoints": []
+          },
+          {
+            "id": "st007_004",
+            "type": "station_track",
+            "platformIndex": 4,
+            "name": "4番ホーム",
+            "trackNum": "4番ホーム",
+            "from": "n007_004a",
+            "to": "n007_004b",
+            "length": 18,
+            "controlPoints": []
+          }
+        ],
+        "nodes": [
+          {
+            "id": "n007_001a",
+            "x": 0,
+            "y": 9,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n007_001b",
+            "x": 18,
+            "y": 9,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n007_002a",
+            "x": 0,
+            "y": 6,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n007_002b",
+            "x": 18,
+            "y": 6,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n007_003a",
+            "x": 0,
+            "y": 3,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n007_003b",
+            "x": 18,
+            "y": 3,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n007_004a",
+            "x": 0,
+            "y": 0,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n007_004b",
+            "x": 18,
+            "y": 0,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "ex_007_001_81",
+            "x": -12,
+            "y": 3,
+            "type": "external"
+          },
+          {
+            "id": "ex_007_002_82",
+            "x": -12,
+            "y": 6,
+            "type": "external"
+          },
+          {
+            "id": "ex_007_003_83",
+            "x": 30,
+            "y": 3,
+            "type": "external"
+          },
+          {
+            "id": "ex_007_004_84",
+            "x": 30,
+            "y": 6,
+            "type": "external"
+          },
+          {
+            "id": "nx_7_203",
+            "x": -4,
+            "y": 3,
+            "type": "junction"
+          },
+          {
+            "id": "nx_7_204",
+            "x": -4,
+            "y": 6,
+            "type": "junction"
+          },
+          {
+            "id": "nx_7_207",
+            "x": 22,
+            "y": 6,
+            "type": "junction"
+          },
+          {
+            "id": "nx_7_208",
+            "x": 22,
+            "y": 3,
+            "type": "junction"
+          },
+          {
+            "id": "nx_7_209",
+            "x": 26,
+            "y": 3,
+            "type": "junction"
+          },
+          {
+            "id": "nx_7_210",
+            "x": 26,
+            "y": 6,
+            "type": "junction"
+          }
+        ],
+        "tracks": [
+          {
+            "id": "t_7_227",
+            "type": "track",
+            "from": "ex_007_001_81",
+            "to": "nx_7_203",
+            "controlPoints": []
+          },
+          {
+            "id": "t_7_228",
+            "type": "track",
+            "from": "nx_7_204",
+            "to": "ex_007_002_82",
+            "controlPoints": []
+          },
+          {
+            "id": "t_7_229",
+            "type": "track",
+            "from": "nx_7_203",
+            "to": "n007_003a",
+            "controlPoints": [
+              {
+                "x": -2.666666666666667,
+                "y": 3.0
+              },
+              {
+                "x": -1.3333333333333333,
+                "y": 3.0
+              }
+            ]
+          },
+          {
+            "id": "t_7_230",
+            "type": "track",
+            "from": "nx_7_203",
+            "to": "n007_004a",
+            "controlPoints": [
+              {
+                "x": -2.333333333333333,
+                "y": 3.0
+              },
+              {
+                "x": -1.6666666666666667,
+                "y": 0.0
+              }
+            ]
+          },
+          {
+            "id": "t_7_231",
+            "type": "track",
+            "from": "nx_7_204",
+            "to": "n007_002a",
+            "controlPoints": [
+              {
+                "x": -2.666666666666667,
+                "y": 6.0
+              },
+              {
+                "x": -1.3333333333333333,
+                "y": 6.0
+              }
+            ]
+          },
+          {
+            "id": "t_7_232",
+            "type": "track",
+            "from": "nx_7_204",
+            "to": "n007_001a",
+            "controlPoints": [
+              {
+                "x": -2.333333333333333,
+                "y": 6.0
+              },
+              {
+                "x": -1.6666666666666667,
+                "y": 9.0
+              }
+            ]
+          },
+          {
+            "id": "t_7_233",
+            "type": "track",
+            "from": "nx_7_210",
+            "to": "ex_007_004_84",
+            "controlPoints": []
+          },
+          {
+            "id": "t_7_236",
+            "type": "track",
+            "from": "nx_7_208",
+            "to": "nx_7_210",
+            "controlPoints": [
+              {
+                "x": 23.666666666666668,
+                "y": 3.0
+              },
+              {
+                "x": 24.333333333333332,
+                "y": 6.0
+              }
+            ]
+          },
+          {
+            "id": "t_7_237",
+            "type": "track",
+            "from": "n007_003b",
+            "to": "nx_7_208",
+            "controlPoints": [
+              {
+                "x": 19.333333333333332,
+                "y": 3.0
+              },
+              {
+                "x": 20.666666666666668,
+                "y": 3.0
+              }
+            ]
+          },
+          {
+            "id": "t_7_238",
+            "type": "track",
+            "from": "nx_7_209",
+            "to": "ex_007_003_83",
+            "controlPoints": []
+          },
+          {
+            "id": "t_7_239",
+            "type": "track",
+            "from": "nx_7_209",
+            "to": "nx_7_208",
+            "controlPoints": [
+              {
+                "x": 24.666666666666668,
+                "y": 3.0
+              },
+              {
+                "x": 20.666666666666668,
+                "y": 3.0
+              }
+            ]
+          },
+          {
+            "id": "t_7_241",
+            "type": "track",
+            "from": "nx_7_207",
+            "to": "nx_7_210",
+            "controlPoints": [
+              {
+                "x": 23.333333333333332,
+                "y": 6.0
+              },
+              {
+                "x": 24.666666666666668,
+                "y": 6.0
+              }
+            ]
+          },
+          {
+            "id": "t_7_242",
+            "type": "track",
+            "from": "nx_7_208",
+            "to": "n007_004b",
+            "controlPoints": [
+              {
+                "x": 20.333333333333332,
+                "y": 3.0
+              },
+              {
+                "x": 19.666666666666668,
+                "y": 0.0
+              }
+            ]
+          },
+          {
+            "id": "t_7_243",
+            "type": "track",
+            "from": "nx_7_207",
+            "to": "n007_001b",
+            "controlPoints": [
+              {
+                "x": 20.333333333333332,
+                "y": 6.0
+              },
+              {
+                "x": 19.666666666666668,
+                "y": 9.0
+              }
+            ]
+          },
+          {
+            "id": "t_7_244",
+            "type": "track",
+            "from": "n007_002b",
+            "to": "nx_7_207",
+            "controlPoints": [
+              {
+                "x": 19.333333333333332,
+                "y": 6.0
+              },
+              {
+                "x": 20.666666666666668,
+                "y": 6.0
+              }
+            ]
+          }
+        ],
+        "externalCount": 4,
+        "flip": true,
+        "homes": [
+          {
+            "id": "home_2",
+            "position": 1,
+            "enabled": true,
+            "length": 18
+          },
+          {
+            "id": "home_4",
+            "position": 3,
+            "enabled": true,
+            "length": 18
+          }
+        ],
+        "homeOptions": [
+          {
+            "id": "home_1",
+            "position": 0,
+            "enabled": false,
+            "length": 18
+          },
+          {
+            "id": "home_2",
+            "position": 1,
+            "enabled": true,
+            "length": 18
+          },
+          {
+            "id": "home_3",
+            "position": 2,
+            "enabled": false,
+            "length": 18
+          },
+          {
+            "id": "home_4",
+            "position": 3,
+            "enabled": true,
+            "length": 18
+          },
+          {
+            "id": "home_5",
+            "position": 4,
+            "enabled": false,
+            "length": 18
+          }
+        ],
+        "stationTrackCount": 4
+      },
+      {
+        "id": "st_007",
+        "name": "南入曾車両管区",
+        "stationType": "REGULAR",
+        "D": 3,
+        "stationTracks": [
+          {
+            "id": "st008_001",
+            "type": "station_track",
+            "platformIndex": 1,
+            "name": "上り通過線",
+            "trackNum": "上り通過線",
+            "from": "n008_001a",
+            "to": "n008_001b",
+            "length": 18,
+            "controlPoints": []
+          },
+          {
+            "id": "st008_002",
+            "type": "station_track",
+            "platformIndex": 2,
+            "name": "下り通過線",
+            "trackNum": "下り通過線",
+            "from": "n008_002a",
+            "to": "n008_002b",
+            "length": 18,
+            "controlPoints": []
+          },
+          {
+            "id": "st008_003",
+            "type": "station_track",
+            "platformIndex": 3,
+            "name": "入出区",
+            "trackNum": "入出区",
+            "from": "n008_003a",
+            "to": "n008_003b",
+            "length": 18,
+            "controlPoints": []
+          }
+        ],
+        "nodes": [
+          {
+            "id": "n008_001a",
+            "x": 0,
+            "y": 0,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n008_001b",
+            "x": 18,
+            "y": 0,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n008_002a",
+            "x": 0,
+            "y": 3,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n008_002b",
+            "x": 18,
+            "y": 3,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n008_003a",
+            "x": 0,
+            "y": 6,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n008_003b",
+            "x": 18,
+            "y": 6,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "ex_008_001_85",
+            "x": 26,
+            "y": 0,
+            "type": "external"
+          },
+          {
+            "id": "ex_008_002_86",
+            "x": 26,
+            "y": 3,
+            "type": "external"
+          },
+          {
+            "id": "ex_008_003_87",
+            "x": -8,
+            "y": 0,
+            "type": "external"
+          },
+          {
+            "id": "ex_008_004_88",
+            "x": -8,
+            "y": 3,
+            "type": "external"
+          },
+          {
+            "id": "nx_8_214",
+            "x": -4,
+            "y": 3,
+            "type": "junction"
+          },
+          {
+            "id": "nx_8_217",
+            "x": 22,
+            "y": 3,
+            "type": "junction"
+          }
+        ],
+        "tracks": [
+          {
+            "id": "t_8_247",
+            "type": "track",
+            "from": "ex_008_002_86",
+            "to": "nx_8_217",
+            "controlPoints": []
+          },
+          {
+            "id": "t_8_248",
+            "type": "track",
+            "from": "nx_8_217",
+            "to": "n008_002b",
+            "controlPoints": [
+              {
+                "x": 20.666666666666668,
+                "y": 3.0
+              },
+              {
+                "x": 19.333333333333332,
+                "y": 3.0
+              }
+            ]
+          },
+          {
+            "id": "t_8_249",
+            "type": "track",
+            "from": "nx_8_217",
+            "to": "n008_003b",
+            "controlPoints": [
+              {
+                "x": 20.333333333333332,
+                "y": 3.0
+              },
+              {
+                "x": 19.666666666666668,
+                "y": 6.0
+              }
+            ]
+          },
+          {
+            "id": "t_8_250",
+            "type": "track",
+            "from": "ex_008_003_87",
+            "to": "n008_001a",
+            "controlPoints": [
+              {
+                "x": -5.333333333333334,
+                "y": 0.0
+              },
+              {
+                "x": -2.6666666666666665,
+                "y": 0.0
+              }
+            ]
+          },
+          {
+            "id": "t_8_251",
+            "type": "track",
+            "from": "n008_001b",
+            "to": "ex_008_001_85",
+            "controlPoints": [
+              {
+                "x": 20.666666666666668,
+                "y": 0.0
+              },
+              {
+                "x": 23.333333333333332,
+                "y": 0.0
+              }
+            ]
+          },
+          {
+            "id": "t_8_253",
+            "type": "track",
+            "from": "nx_8_214",
+            "to": "ex_008_004_88",
+            "controlPoints": []
+          },
+          {
+            "id": "t_8_254",
+            "type": "track",
+            "from": "nx_8_214",
+            "to": "n008_002a",
+            "controlPoints": [
+              {
+                "x": -2.666666666666667,
+                "y": 3.0
+              },
+              {
+                "x": -1.3333333333333333,
+                "y": 3.0
+              }
+            ]
+          },
+          {
+            "id": "t_8_255",
+            "type": "track",
+            "from": "nx_8_214",
+            "to": "n008_003a",
+            "controlPoints": [
+              {
+                "x": -2.333333333333333,
+                "y": 3.0
+              },
+              {
+                "x": -1.6666666666666667,
+                "y": 6.0
+              }
+            ]
+          }
+        ],
+        "externalCount": 4,
+        "flip": false,
+        "homes": [],
+        "homeOptions": [
+          {
+            "id": "home_1",
+            "position": 0,
+            "enabled": false,
+            "length": 18
+          },
+          {
+            "id": "home_2",
+            "position": 1,
+            "enabled": false,
+            "length": 18
+          },
+          {
+            "id": "home_3",
+            "position": 2,
+            "enabled": false,
+            "length": 18
+          },
+          {
+            "id": "home_4",
+            "position": 3,
+            "enabled": false,
+            "length": 18
+          }
+        ],
+        "stationTrackCount": 3
+      },
+      {
+        "id": "st_008",
+        "name": "南大塚",
+        "stationType": "REGULAR",
+        "D": 3,
+        "stationTracks": [
+          {
+            "id": "st009_001",
+            "type": "station_track",
+            "platformIndex": 1,
+            "name": "1番ホーム",
+            "trackNum": "1番ホーム",
+            "from": "n009_001a",
+            "to": "n009_001b",
+            "length": 18,
+            "controlPoints": []
+          },
+          {
+            "id": "st009_002",
+            "type": "station_track",
+            "platformIndex": 2,
+            "name": "2番ホーム",
+            "trackNum": "2番ホーム",
+            "from": "n009_002a",
+            "to": "n009_002b",
+            "length": 18,
+            "controlPoints": []
+          }
+        ],
+        "nodes": [
+          {
+            "id": "n009_001a",
+            "x": 0,
+            "y": 3,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n009_001b",
+            "x": 18,
+            "y": 3,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n009_002a",
+            "x": 0,
+            "y": 0,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n009_002b",
+            "x": 18,
+            "y": 0,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "ex_009_001_220",
+            "x": 22,
+            "y": 0,
+            "type": "external"
+          },
+          {
+            "id": "ex_009_002_221",
+            "x": 22,
+            "y": 3,
+            "type": "external"
+          },
+          {
+            "id": "ex_009_003_222",
+            "x": -8,
+            "y": 3,
+            "type": "external"
+          },
+          {
+            "id": "nx_9_223",
+            "x": -4,
+            "y": 3,
+            "type": "junction"
+          }
+        ],
+        "tracks": [
+          {
+            "id": "t_9_261",
+            "type": "track",
+            "from": "nx_9_223",
+            "to": "ex_009_003_222",
+            "controlPoints": []
+          },
+          {
+            "id": "t_9_262",
+            "type": "track",
+            "from": "nx_9_223",
+            "to": "n009_002a",
+            "controlPoints": [
+              {
+                "x": -2.333333333333333,
+                "y": 3.0
+              },
+              {
+                "x": -1.6666666666666667,
+                "y": 0.0
+              }
+            ]
+          },
+          {
+            "id": "t_9_263",
+            "type": "track",
+            "from": "nx_9_223",
+            "to": "n009_001a",
+            "controlPoints": [
+              {
+                "x": -2.666666666666667,
+                "y": 3.0
+              },
+              {
+                "x": -1.3333333333333333,
+                "y": 3.0
+              }
+            ]
+          },
+          {
+            "id": "t_9_264",
+            "type": "track",
+            "from": "n009_001b",
+            "to": "ex_009_002_221",
+            "controlPoints": [
+              {
+                "x": 19.333333333333332,
+                "y": 3.0
+              },
+              {
+                "x": 20.666666666666668,
+                "y": 3.0
+              }
+            ]
+          },
+          {
+            "id": "t_9_265",
+            "type": "track",
+            "from": "n009_002b",
+            "to": "ex_009_001_220",
+            "controlPoints": [
+              {
+                "x": 19.333333333333332,
+                "y": 0.0
+              },
+              {
+                "x": 20.666666666666668,
+                "y": 0.0
+              }
+            ]
+          }
+        ],
+        "externalCount": 3,
+        "flip": true,
+        "homes": [
+          {
+            "id": "home_1",
+            "position": 0,
+            "enabled": true,
+            "length": 18
+          },
+          {
+            "id": "home_3",
+            "position": 2,
+            "enabled": true,
+            "length": 18
+          }
+        ],
+        "homeOptions": [
+          {
+            "id": "home_1",
+            "position": 0,
+            "enabled": true,
+            "length": 18
+          },
+          {
+            "id": "home_2",
+            "position": 1,
+            "enabled": false,
+            "length": 18
+          },
+          {
+            "id": "home_3",
+            "position": 2,
+            "enabled": true,
+            "length": 18
+          }
+        ],
+        "stationTrackCount": 2
+      },
+      {
+        "id": "st_009",
+        "name": "本川越",
+        "stationType": "REGULAR",
+        "D": 3,
+        "stationTracks": [
+          {
+            "id": "st010_001",
+            "type": "station_track",
+            "platformIndex": 1,
+            "name": "1番ホーム",
+            "trackNum": "1番ホーム",
+            "from": "n010_001a",
+            "to": "n010_001b",
+            "length": 18,
+            "controlPoints": []
+          },
+          {
+            "id": "st010_002",
+            "type": "station_track",
+            "platformIndex": 2,
+            "name": "2番ホーム",
+            "trackNum": "2番ホーム",
+            "from": "n010_002a",
+            "to": "n010_002b",
+            "length": 18,
+            "controlPoints": []
+          },
+          {
+            "id": "st010_003",
+            "type": "station_track",
+            "platformIndex": 3,
+            "name": "4番ホーム",
+            "trackNum": "4番ホーム",
+            "from": "n010_003a",
+            "to": "n010_003b",
+            "length": 18,
+            "controlPoints": []
+          }
+        ],
+        "nodes": [
+          {
+            "id": "n010_001a",
+            "x": 0,
+            "y": 6,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n010_001b",
+            "x": 18,
+            "y": 6,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n010_002a",
+            "x": 0,
+            "y": 3,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n010_002b",
+            "x": 18,
+            "y": 3,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n010_003a",
+            "x": 0,
+            "y": 0,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n010_003b",
+            "x": 18,
+            "y": 0,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "ex_010_001_93",
+            "x": 26,
+            "y": 3,
+            "type": "external"
+          },
+          {
+            "id": "nx_10_224",
+            "x": 22,
+            "y": 3,
+            "type": "junction"
+          }
+        ],
+        "tracks": [
+          {
+            "id": "t_10_266",
+            "type": "track",
+            "from": "nx_10_224",
+            "to": "ex_010_001_93",
+            "controlPoints": []
+          },
+          {
+            "id": "t_10_267",
+            "type": "track",
+            "from": "nx_10_224",
+            "to": "n010_003b",
+            "controlPoints": [
+              {
+                "x": 20.333333333333332,
+                "y": 3.0
+              },
+              {
+                "x": 19.666666666666668,
+                "y": 0.0
+              }
+            ]
+          },
+          {
+            "id": "t_10_268",
+            "type": "track",
+            "from": "nx_10_224",
+            "to": "n010_001b",
+            "controlPoints": [
+              {
+                "x": 20.333333333333332,
+                "y": 3.0
+              },
+              {
+                "x": 19.666666666666668,
+                "y": 6.0
+              }
+            ]
+          },
+          {
+            "id": "t_10_269",
+            "type": "track",
+            "from": "n010_002b",
+            "to": "nx_10_224",
+            "controlPoints": [
+              {
+                "x": 19.333333333333332,
+                "y": 3.0
+              },
+              {
+                "x": 20.666666666666668,
+                "y": 3.0
+              }
+            ]
+          }
+        ],
+        "externalCount": 1,
+        "flip": true,
+        "homes": [
+          {
+            "id": "home_2",
+            "position": 1,
+            "enabled": true,
+            "length": 18
+          },
+          {
+            "id": "home_3",
+            "position": 2,
+            "enabled": true,
+            "length": 18
+          }
+        ],
+        "homeOptions": [
+          {
+            "id": "home_1",
+            "position": 0,
+            "enabled": false,
+            "length": 18
+          },
+          {
+            "id": "home_2",
+            "position": 1,
+            "enabled": true,
+            "length": 18
+          },
+          {
+            "id": "home_3",
+            "position": 2,
+            "enabled": true,
+            "length": 18
+          },
+          {
+            "id": "home_4",
+            "position": 3,
+            "enabled": false,
+            "length": 18
+          }
+        ],
+        "stationTrackCount": 3
+      },
+      {
+        "id": "st_011",
+        "name": "玉川上水",
+        "stationType": "REGULAR",
+        "D": 3,
+        "stationTracks": [
+          {
+            "id": "st012_001",
+            "type": "station_track",
+            "platformIndex": 1,
+            "name": "1番ホーム",
+            "trackNum": "1番ホーム",
+            "from": "n012_001a",
+            "to": "n012_001b",
+            "length": 18,
+            "controlPoints": []
+          },
+          {
+            "id": "st012_002",
+            "type": "station_track",
+            "platformIndex": 2,
+            "name": "2・3番ホーム",
+            "trackNum": "2・3番ホーム",
+            "from": "n012_002a",
+            "to": "n012_002b",
+            "length": 18,
+            "controlPoints": []
+          },
+          {
+            "id": "st012_003",
+            "type": "station_track",
+            "platformIndex": 3,
+            "name": "4番ホーム",
+            "trackNum": "4番ホーム",
+            "from": "n012_003a",
+            "to": "n012_003b",
+            "length": 18,
+            "controlPoints": []
+          }
+        ],
+        "nodes": [
+          {
+            "id": "n012_001a",
+            "x": 0,
+            "y": 6,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n012_001b",
+            "x": 18,
+            "y": 6,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n012_002a",
+            "x": 0,
+            "y": 3,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n012_002b",
+            "x": 18,
+            "y": 3,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n012_003a",
+            "x": 0,
+            "y": 0,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n012_003b",
+            "x": 18,
+            "y": 0,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "ex_012_001_101",
+            "x": 26,
+            "y": 3,
+            "type": "external"
+          },
+          {
+            "id": "ex_012_002_102",
+            "x": 26,
+            "y": 6,
+            "type": "external"
+          },
+          {
+            "id": "ex_012_003_103",
+            "x": -8,
+            "y": 3,
+            "type": "external"
+          },
+          {
+            "id": "nx_12_225",
+            "x": -4,
+            "y": 3,
+            "type": "junction"
+          },
+          {
+            "id": "nx_12_226",
+            "x": 22,
+            "y": 3,
+            "type": "junction"
+          },
+          {
+            "id": "nx_12_227",
+            "x": 22,
+            "y": 6,
+            "type": "junction"
+          },
+          {
+            "id": "nx_12_228",
+            "x": 22,
+            "y": 0,
+            "type": "junction"
+          },
+          {
+            "id": "nx_12_229",
+            "x": 26,
+            "y": 0,
+            "type": "junction"
+          }
+        ],
+        "tracks": [
+          {
+            "id": "t_12_270",
+            "type": "track",
+            "from": "ex_012_002_102",
+            "to": "nx_12_227",
+            "controlPoints": []
+          },
+          {
+            "id": "t_12_271",
+            "type": "track",
+            "from": "nx_12_226",
+            "to": "ex_012_001_101",
+            "controlPoints": []
+          },
+          {
+            "id": "t_12_272",
+            "type": "track",
+            "from": "nx_12_226",
+            "to": "n012_003b",
+            "controlPoints": [
+              {
+                "x": 20.333333333333332,
+                "y": 3.0
+              },
+              {
+                "x": 19.666666666666668,
+                "y": 0.0
+              }
+            ]
+          },
+          {
+            "id": "t_12_273",
+            "type": "track",
+            "from": "nx_12_226",
+            "to": "n012_001b",
+            "controlPoints": [
+              {
+                "x": 20.333333333333332,
+                "y": 3.0
+              },
+              {
+                "x": 19.666666666666668,
+                "y": 6.0
+              }
+            ]
+          },
+          {
+            "id": "t_12_274",
+            "type": "track",
+            "from": "nx_12_227",
+            "to": "n012_001b",
+            "controlPoints": [
+              {
+                "x": 20.666666666666668,
+                "y": 6.0
+              },
+              {
+                "x": 19.333333333333332,
+                "y": 6.0
+              }
+            ]
+          },
+          {
+            "id": "t_12_275",
+            "type": "track",
+            "from": "n012_002b",
+            "to": "nx_12_226",
+            "controlPoints": [
+              {
+                "x": 19.333333333333332,
+                "y": 3.0
+              },
+              {
+                "x": 20.666666666666668,
+                "y": 3.0
+              }
+            ]
+          },
+          {
+            "id": "t_12_276",
+            "type": "track",
+            "from": "nx_12_228",
+            "to": "nx_12_229",
+            "controlPoints": []
+          },
+          {
+            "id": "t_12_277",
+            "type": "track",
+            "from": "nx_12_228",
+            "to": "n012_003b",
+            "controlPoints": [
+              {
+                "x": 20.666666666666668,
+                "y": 0.0
+              },
+              {
+                "x": 19.333333333333332,
+                "y": 0.0
+              }
+            ]
+          },
+          {
+            "id": "t_12_278",
+            "type": "track",
+            "from": "nx_12_225",
+            "to": "ex_012_003_103",
+            "controlPoints": []
+          },
+          {
+            "id": "t_12_279",
+            "type": "track",
+            "from": "nx_12_225",
+            "to": "n012_003a",
+            "controlPoints": [
+              {
+                "x": -2.333333333333333,
+                "y": 3.0
+              },
+              {
+                "x": -1.6666666666666667,
+                "y": 0.0
+              }
+            ]
+          },
+          {
+            "id": "t_12_280",
+            "type": "track",
+            "from": "nx_12_225",
+            "to": "n012_001a",
+            "controlPoints": [
+              {
+                "x": -2.333333333333333,
+                "y": 3.0
+              },
+              {
+                "x": -1.6666666666666667,
+                "y": 6.0
+              }
+            ]
+          },
+          {
+            "id": "t_12_281",
+            "type": "track",
+            "from": "n012_002a",
+            "to": "nx_12_225",
+            "controlPoints": [
+              {
+                "x": -1.3333333333333333,
+                "y": 3.0
+              },
+              {
+                "x": -2.666666666666667,
+                "y": 3.0
+              }
+            ]
+          }
+        ],
+        "externalCount": 3,
+        "flip": true,
+        "homes": [
+          {
+            "id": "home_2",
+            "position": 1,
+            "enabled": true,
+            "length": 18
+          },
+          {
+            "id": "home_3",
+            "position": 2,
+            "enabled": true,
+            "length": 18
+          }
+        ],
+        "homeOptions": [
+          {
+            "id": "home_1",
+            "position": 0,
+            "enabled": false,
+            "length": 18
+          },
+          {
+            "id": "home_2",
+            "position": 1,
+            "enabled": true,
+            "length": 18
+          },
+          {
+            "id": "home_3",
+            "position": 2,
+            "enabled": true,
+            "length": 18
+          },
+          {
+            "id": "home_4",
+            "position": 3,
+            "enabled": false,
+            "length": 18
+          }
+        ],
+        "stationTrackCount": 3
+      },
+      {
+        "id": "st_012",
+        "name": "武蔵砂川",
+        "stationType": "REGULAR",
+        "D": 3,
+        "stationTracks": [
+          {
+            "id": "st013_001",
+            "type": "station_track",
+            "platformIndex": 1,
+            "name": "2番ホーム",
+            "trackNum": "2番ホーム",
+            "from": "n013_001a",
+            "to": "n013_001b",
+            "length": 18,
+            "controlPoints": []
+          },
+          {
+            "id": "st013_002",
+            "type": "station_track",
+            "platformIndex": 2,
+            "name": "1番ホーム",
+            "trackNum": "1番ホーム",
+            "from": "n013_002a",
+            "to": "n013_002b",
+            "length": 18,
+            "controlPoints": []
+          }
+        ],
+        "nodes": [
+          {
+            "id": "n013_001a",
+            "x": 0,
+            "y": 3,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n013_001b",
+            "x": 18,
+            "y": 3,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n013_002a",
+            "x": 0,
+            "y": 0,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n013_002b",
+            "x": 18,
+            "y": 0,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "ex_013_001_105",
+            "x": -8,
+            "y": 0,
+            "type": "external"
+          },
+          {
+            "id": "ex_013_002_106",
+            "x": 26,
+            "y": 3,
+            "type": "external"
+          },
+          {
+            "id": "nx_13_230",
+            "x": -4,
+            "y": 0,
+            "type": "junction"
+          },
+          {
+            "id": "nx_13_231",
+            "x": 22,
+            "y": 3,
+            "type": "junction"
+          }
+        ],
+        "tracks": [
+          {
+            "id": "t_13_282",
+            "type": "track",
+            "from": "ex_013_001_105",
+            "to": "nx_13_230",
+            "controlPoints": []
+          },
+          {
+            "id": "t_13_283",
+            "type": "track",
+            "from": "nx_13_230",
+            "to": "n013_001a",
+            "controlPoints": [
+              {
+                "x": -2.333333333333333,
+                "y": 0.0
+              },
+              {
+                "x": -1.6666666666666667,
+                "y": 3.0
+              }
+            ]
+          },
+          {
+            "id": "t_13_284",
+            "type": "track",
+            "from": "n013_002a",
+            "to": "nx_13_230",
+            "controlPoints": [
+              {
+                "x": -1.3333333333333333,
+                "y": 0.0
+              },
+              {
+                "x": -2.666666666666667,
+                "y": 0.0
+              }
+            ]
+          },
+          {
+            "id": "t_13_285",
+            "type": "track",
+            "from": "ex_013_002_106",
+            "to": "nx_13_231",
+            "controlPoints": []
+          },
+          {
+            "id": "t_13_286",
+            "type": "track",
+            "from": "nx_13_231",
+            "to": "n013_002b",
+            "controlPoints": [
+              {
+                "x": 20.333333333333332,
+                "y": 3.0
+              },
+              {
+                "x": 19.666666666666668,
+                "y": 0.0
+              }
+            ]
+          },
+          {
+            "id": "t_13_287",
+            "type": "track",
+            "from": "n013_001b",
+            "to": "nx_13_231",
+            "controlPoints": [
+              {
+                "x": 19.333333333333332,
+                "y": 3.0
+              },
+              {
+                "x": 20.666666666666668,
+                "y": 3.0
+              }
+            ]
+          }
+        ],
+        "externalCount": 2,
+        "flip": true,
+        "homes": [
+          {
+            "id": "home_1",
+            "position": 0,
+            "enabled": true,
+            "length": 18
+          },
+          {
+            "id": "home_3",
+            "position": 2,
+            "enabled": true,
+            "length": 18
+          }
+        ],
+        "homeOptions": [
+          {
+            "id": "home_1",
+            "position": 0,
+            "enabled": true,
+            "length": 18
+          },
+          {
+            "id": "home_2",
+            "position": 1,
+            "enabled": false,
+            "length": 18
+          },
+          {
+            "id": "home_3",
+            "position": 2,
+            "enabled": true,
+            "length": 18
+          }
+        ],
+        "stationTrackCount": 2
+      },
+      {
+        "id": "st_013",
+        "name": "拝島",
+        "stationType": "REGULAR",
+        "D": 3,
+        "stationTracks": [
+          {
+            "id": "st014_001",
+            "type": "station_track",
+            "platformIndex": 1,
+            "name": "7番ホーム",
+            "trackNum": "7番ホーム",
+            "from": "n014_001a",
+            "to": "n014_001b",
+            "length": 18,
+            "controlPoints": []
+          },
+          {
+            "id": "st014_002",
+            "type": "station_track",
+            "platformIndex": 2,
+            "name": "6番ホーム",
+            "trackNum": "6番ホーム",
+            "from": "n014_002a",
+            "to": "n014_002b",
+            "length": 18,
+            "controlPoints": []
+          }
+        ],
+        "nodes": [
+          {
+            "id": "n014_001a",
+            "x": 0,
+            "y": 0,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n014_001b",
+            "x": 18,
+            "y": 0,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n014_002a",
+            "x": 0,
+            "y": 3,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "n014_002b",
+            "x": 18,
+            "y": 3,
+            "type": "station_endpoint"
+          },
+          {
+            "id": "ex_014_001_109",
+            "x": 26,
+            "y": 0,
+            "type": "external"
+          },
+          {
+            "id": "nx_14_232",
+            "x": 22,
+            "y": 0,
+            "type": "junction"
+          }
+        ],
+        "tracks": [
+          {
+            "id": "t_14_288",
+            "type": "track",
+            "from": "nx_14_232",
+            "to": "ex_014_001_109",
+            "controlPoints": []
+          },
+          {
+            "id": "t_14_289",
+            "type": "track",
+            "from": "nx_14_232",
+            "to": "n014_001b",
+            "controlPoints": [
+              {
+                "x": 20.666666666666668,
+                "y": 0.0
+              },
+              {
+                "x": 19.333333333333332,
+                "y": 0.0
+              }
+            ]
+          },
+          {
+            "id": "t_14_290",
+            "type": "track",
+            "from": "nx_14_232",
+            "to": "n014_002b",
+            "controlPoints": [
+              {
+                "x": 20.333333333333332,
+                "y": 0.0
+              },
+              {
+                "x": 19.666666666666668,
+                "y": 3.0
+              }
+            ]
+          }
+        ],
+        "externalCount": 1,
+        "flip": false,
+        "homes": [
+          {
+            "id": "home_2",
+            "position": 1,
+            "enabled": true,
+            "length": 18
+          }
+        ],
+        "homeOptions": [
+          {
+            "id": "home_1",
+            "position": 0,
+            "enabled": false,
+            "length": 18
+          },
+          {
+            "id": "home_2",
+            "position": 1,
+            "enabled": true,
+            "length": 18
+          },
+          {
+            "id": "home_3",
+            "position": 2,
+            "enabled": false,
+            "length": 18
+          }
+        ],
+        "stationTrackCount": 2
+      }
+    ]
+  }
+}

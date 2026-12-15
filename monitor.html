@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f3f6fa">
+<title>列車モニター | P-System</title>
+<link rel="stylesheet" href="./monitor.css">
+</head>
+<body class="monitor-page">
+<header class="monitor-header">
+  <div class="monitor-brand"><span class="brand-mark" aria-hidden="true">P</span><h1>列車モニター</h1></div>
+  <div class="monitor-readout">
+    <div class="connection" id="connection" data-state="connecting" role="status"><i aria-hidden="true"></i><span id="connection-label">接続中</span></div>
+    <time id="clock">--:--:--</time>
+    <small id="clock-speed"></small>
+  </div>
+  <div class="monitor-actions">
+    <label class="direction-switch"><span>下り 左→右</span><input type="checkbox" id="down-right" role="switch" checked aria-label="下りを左から右へ表示"><span>右→左</span></label>
+    <a class="back-link" href="./dispatcher.html">指令画面 ↗</a>
+  </div>
+</header>
+<div id="errors" class="errorbox" role="alert"></div>
+<p id="schedule-files" class="hint" role="status">Firebaseからダイヤ設定を取得しています</p>
+<main class="monitor-main">
+  <div class="monitor-summary"><strong id="position-count">時刻取得待ち</strong><span id="route-count"></span><small>列車情報はアイコンの下に表示。選択すると詳細を開きます</small></div>
+  <div id="monitor-panel" class="monitor-panel" tabindex="0" role="region" aria-label="路線と列車位置">
+    <svg id="monitor-map" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="駅、番線、列車位置"></svg>
+    <p id="empty" class="empty-state">路線データを読み込んでいます。</p>
+  </div>
+  <div id="legend" class="legend" aria-label="種別の凡例"></div>
+</main>
+<dialog id="group-dialog" aria-labelledby="group-title"><div class="dialog-head"><h2 id="group-title">重なっている列車</h2><button data-close class="subtle">閉じる</button></div><p class="hint">詳細を確認する列車を選んでください。</p><div id="group-options" class="group-options"></div></dialog>
+<dialog id="train-dialog" aria-labelledby="train-title"><div class="dialog-head"><h2 id="train-title">列車情報</h2><button data-close class="subtle">閉じる</button></div><dl id="train-details" class="train-details"></dl></dialog>
+<noscript>この画面の利用にはJavaScriptが必要です。</noscript>
+
+<script type="module" src="./monitor.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "tick": {
+      "settings": {
+        ".read": true,
+        ".write": "newData.exists()",
+        ".validate": "newData.hasChildren(['speed', 'anchorRealTime'])",
+        "speed": {
+          ".validate": "newData.isNumber() && (newData.val() == 1 || newData.val() == 2 || newData.val() == 3 || newData.val() == 4 || newData.val() == 5 || newData.val() == 6 || newData.val() == 10 || newData.val() == 12 || newData.val() == 15 || newData.val() == 20 || newData.val() == 30 || newData.val() == 60)"
+        },
+        "anchorRealTime": {
+          ".validate": "newData.isNumber() && newData.val() % 1000 == 0 && newData.val() >= -8640000000000000 && newData.val() <= 8640000000000000"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "board": {
+      "enabled": {
+        ".read": true,
+        ".write": true,
+        ".validate": "newData.isBoolean()"
+      },
+      "posts": {
+        ".read": true,
+        ".write": "!newData.exists()",
+        "$postId": {
+          ".write": "!newData.exists() || (!data.exists() && root.child('board/enabled').val() == true)",
+          ".validate": "newData.hasChildren(['text', 'tick', 'stationKey'])",
+          "text": {
+            ".validate": "newData.isString()"
+          },
+          "tick": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 108000 && newData.val() % 1 == 0"
+          },
+          "stationKey": {
+            ".validate": "newData.isString() && newData.val().length > 0"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    },
+    "ds-info": {
+      ".read": true,
+      ".write": "!newData.exists()",
+      "down": {
+        "$trainId": {
+          ".write": "!newData.exists() || $trainId.matches(/^(tr_9001|tr_9003|tr_5289|tr_5291|tr_5001|tr_5293|tr_5003|tr_5005|tr_3001|tr_9005|tr_4151|tr_9007|tr_4153|tr_5011|tr_3003|tr_5013|tr_5015|tr_4155|tr_5019|tr_4157|tr_5021|tr_4159|tr_5025|tr_4261|tr_5027|tr_5029|tr_4161|tr_4163|tr_5033|tr_5035|tr_4165|tr_5039|tr_4167|tr_5041|tr_5045|tr_4169|tr_5047|tr_4171|tr_4173|tr_5055|tr_5057|tr_5059|tr_4175|tr_5063|tr_5067|tr_4177|tr_5071|tr_5073|tr_5075|tr_3005|tr_5077|tr_5079|tr_5081|tr_5085|tr_4179|tr_9009|tr_5087|tr_4181|tr_5091|tr_5093|tr_5095|tr_3007|tr_5097|tr_4183|tr_5101|tr_5103|tr_3009|tr_5105|tr_5107|tr_4185|tr_5109|tr_5111|tr_3011|tr_4187|tr_5115|tr_5117|tr_3013|tr_5119|tr_4189|tr_5121|tr_3015|tr_4191|tr_5127|tr_5129|tr_3017|tr_4193|tr_5133|tr_3019|tr_5137|tr_4195|tr_5139|tr_5141|tr_3021|tr_5143|tr_4197|tr_5145|tr_3023|tr_4199|tr_5151|tr_5153|tr_3025|tr_5155|tr_4201|tr_5157|tr_5159|tr_3027|tr_4203|tr_5163|tr_5165|tr_3029|tr_5167|tr_4205|tr_5169|tr_3031|tr_4207|tr_5175|tr_5177|tr_3033|tr_9011|tr_5179|tr_4209|tr_5181|tr_3035|tr_5185|tr_4211|tr_5187|tr_5189|tr_3037|tr_5191|tr_4213|tr_4215|tr_5195|tr_2001|tr_5197|tr_4217|tr_4219|tr_5201|tr_5203|tr_2003|tr_5205|tr_4221|tr_5207|tr_5209|tr_2005|tr_5211|tr_4223|tr_5213|tr_2007|tr_5217|tr_4225|tr_5219|tr_2009|tr_4227|tr_4229|tr_4231|tr_5227|tr_5229|tr_2011|tr_5231|tr_4233|tr_5233|tr_4235|tr_5235|tr_5237|tr_2013|tr_5239|tr_4237|tr_4239|tr_5243|tr_2015|tr_5245|tr_4241|tr_5247|tr_4243|tr_5249|tr_3039|tr_5253|tr_4245|tr_5255|tr_4247|tr_5257|tr_9101|tr_4249|tr_9013|tr_5259|tr_5261|tr_3041|tr_5263|tr_5265|tr_4251|tr_4253|tr_5269|tr_5271|tr_4255|tr_5273|tr_4257|tr_9015|tr_5275|tr_5277|tr_9103|tr_5279|tr_4259|tr_5281|tr_9107|tr_5283|tr_9017|tr_9109|tr_5285|tr_5287|tr_9019|tr_9111)$/)",
+          ".validate": "newData.hasChildren(['stationKey','delayed','suspended','delayTicks']) && ((newData.child('delayed').val() == 1 && newData.child('suspended').val() == 0 && newData.child('delayTicks').val() > 0) || (newData.child('delayed').val() == 0 && newData.child('suspended').val() == 1 && newData.child('delayTicks').val() == 0))",
+          "delayed": {
+            ".validate": "newData.isNumber() && (newData.val() == 0 || newData.val() == 1)"
+          },
+          "suspended": {
+            ".validate": "newData.isNumber() && (newData.val() == 0 || newData.val() == 1)"
+          },
+          "delayTicks": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 9007199254740991 && newData.val() % 1 == 0"
+          },
+          "$other": {
+            ".validate": false
+          },
+          "stationKey": {
+            ".validate": "newData.isString() && newData.val().matches(/^(dispatcher|st_000|st_001|st_002|st_003|st_004|st_005|st_006|st_007|st_008|st_009|st_010|st_011)$/)"
+          }
+        }
+      },
+      "up": {
+        "$trainId": {
+          ".write": "!newData.exists() || $trainId.matches(/^(tr_5000|tr_5002|tr_9100|tr_4150|tr_9102|tr_9104|tr_4152|tr_3000|tr_5008|tr_9106|tr_5010|tr_4154|tr_5012|tr_5014|tr_4156|tr_9108|tr_5018|tr_5020|tr_4158|tr_5024|tr_5026|tr_4266|tr_5028|tr_9110|tr_5030|tr_4160|tr_5034|tr_9112|tr_4162|tr_5036|tr_5040|tr_4164|tr_5042|tr_5046|tr_4166|tr_5048|tr_4268|tr_5056|tr_5058|tr_5060|tr_5062|tr_4168|tr_5066|tr_5070|tr_5072|tr_4170|tr_5078|tr_5080|tr_4172|tr_5082|tr_4174|tr_5086|tr_4176|tr_5088|tr_5092|tr_5094|tr_4178|tr_5096|tr_4180|tr_5098|tr_5102|tr_4182|tr_5104|tr_5106|tr_3002|tr_5108|tr_9114|tr_5110|tr_4184|tr_5112|tr_4186|tr_5116|tr_4188|tr_5118|tr_3004|tr_5120|tr_5122|tr_4190|tr_3006|tr_5128|tr_4192|tr_5130|tr_3008|tr_5134|tr_4194|tr_3010|tr_5138|tr_5140|tr_4196|tr_5142|tr_3012|tr_5144|tr_5146|tr_4198|tr_3014|tr_5152|tr_4200|tr_5154|tr_3016|tr_5156|tr_5158|tr_4202|tr_5160|tr_3018|tr_5164|tr_4204|tr_5166|tr_3020|tr_5168|tr_5170|tr_4206|tr_3022|tr_5176|tr_4208|tr_5178|tr_3024|tr_5180|tr_5182|tr_4210|tr_3026|tr_5186|tr_5188|tr_4212|tr_5190|tr_3028|tr_5192|tr_5194|tr_4214|tr_5196|tr_5198|tr_9116|tr_4216|tr_4218|tr_5202|tr_4220|tr_5204|tr_4222|tr_5206|tr_3030|tr_5208|tr_5210|tr_4224|tr_5212|tr_9014|tr_4226|tr_5216|tr_5218|tr_4228|tr_5220|tr_4230|tr_5222|tr_4234|tr_5228|tr_3032|tr_5230|tr_4236|tr_5232|tr_4238|tr_5234|tr_5236|tr_3034|tr_5238|tr_4240|tr_5240|tr_4242|tr_9002|tr_3036|tr_5242|tr_4244|tr_5244|tr_4246|tr_5246|tr_3038|tr_5248|tr_5250|tr_4250|tr_5252|tr_3040|tr_5254|tr_4252|tr_5256|tr_5258|tr_4254|tr_9004|tr_5260|tr_3042|tr_5262|tr_4256|tr_9012|tr_4270|tr_5266|tr_9006|tr_4258|tr_5268|tr_4260|tr_9008|tr_5270|tr_4262|tr_5272|tr_5274|tr_4264|tr_5276|tr_9010|tr_5278|tr_5280|tr_5282|tr_5284|tr_5286|tr_5288|tr_5290|tr_9016|tr_5292|tr_9018|tr_9020)$/)",
+          ".validate": "newData.hasChildren(['stationKey','delayed','suspended','delayTicks']) && ((newData.child('delayed').val() == 1 && newData.child('suspended').val() == 0 && newData.child('delayTicks').val() > 0) || (newData.child('delayed').val() == 0 && newData.child('suspended').val() == 1 && newData.child('delayTicks').val() == 0))",
+          "delayed": {
+            ".validate": "newData.isNumber() && (newData.val() == 0 || newData.val() == 1)"
+          },
+          "suspended": {
+            ".validate": "newData.isNumber() && (newData.val() == 0 || newData.val() == 1)"
+          },
+          "delayTicks": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 9007199254740991 && newData.val() % 1 == 0"
+          },
+          "$other": {
+            ".validate": false
+          },
+          "stationKey": {
+            ".validate": "newData.isString() && newData.val().matches(/^(dispatcher|st_000|st_001|st_002|st_003|st_004|st_005|st_006|st_007|st_008|st_009|st_010|st_011)$/)"
+          }
+        }
+      },
+      "$other": {
+        ".validate": false
+      }
+    },
+    "schedule": {
+      ".read": false,
+      ".write": false,
+      "files": {
+        ".read": true,
+        ".write": true,
+        ".validate": "newData.hasChildren(['trainsDown','trainsUp','audioDown','audioUp'])",
+        "trainsDown": {
+          ".validate": "newData.isString() && newData.val().matches(/^[A-Za-z0-9_-]+\\.json$/)"
+        },
+        "trainsUp": {
+          ".validate": "newData.isString() && newData.val().matches(/^[A-Za-z0-9_-]+\\.json$/)"
+        },
+        "audioDown": {
+          ".validate": "newData.isString() && newData.val().matches(/^[A-Za-z0-9_-]+\\.json$/)"
+        },
+        "audioUp": {
+          ".validate": "newData.isString() && newData.val().matches(/^[A-Za-z0-9_-]+\\.json$/)"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "radio": {
+      ".read": true,
+      ".write": "newData.val() == true || (auth != null && auth.token.admin == true)",
+      ".validate": "newData.isBoolean()"
+    }
+  }
+}

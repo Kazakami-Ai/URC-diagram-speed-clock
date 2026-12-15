@@ -1,0 +1,20 @@
+# 路線名=上下位置
+# 数字が小さい路線ほど画面の下側に表示します。
+# 路線名は「駅名 → 駅名」。本線を0、支線を1にすると支線が上、本線が下です。
+# レイアウト値は @項目名=数値 の形式で、単位はpxです（文字サイズのみpx相当）。
+# cellMinWidth: 駅間の最小幅、trackGap: 番線間隔、infoCardWidth / infoFontSize / infoLineHeight: 列車情報、fontScale: 全体の文字サイズ倍率。
+# directionGap: 中央線から下り/上り線までの距離。番線間隔と揃える場合はtrackGapと同じ値にします。
+# routeGap: 路線行の最小高さ、routeTop / routeBottom: 行の上下余白、overlapGap: 列車情報カードの重複判定幅。
+@cellMinWidth=150
+@trackGap=48
+@infoCardWidth=106
+@infoFontSize=12
+@infoLineHeight=12
+@fontScale=1
+@directionGap=48
+@routeGap=200
+@routeTop=20
+@routeBottom=20
+@overlapGap=156
+西武新宿 → 本川越=0
+小平 → 拝島=1
